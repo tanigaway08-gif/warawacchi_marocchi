@@ -1,0 +1,7 @@
+<%= turbo_stream.update "prep_scale_task" do %>
+  <%= render "challenges/prep_scale_task", challenge: @challenge %>
+<% end %>
+
+<%= turbo_stream.update "partner_speech_text" do %>
+  <%= @scale_speech %>
+<% end %>

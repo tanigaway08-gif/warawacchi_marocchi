@@ -1,0 +1,17 @@
+<% if challenge.cleared? %>
+  <%= render "challenges/cleared_view",
+             challenge: challenge,
+             daily_logs_by_day: daily_logs_by_day %>
+<% elsif challenge.game_over? %>
+  <%= render "challenges/gameover_view",
+             challenge: challenge,
+             today_log: today_log,
+             just_submitted: just_submitted %>
+<% else %>
+  <%= render "challenges/active_view",
+             challenge: challenge,
+             today_log: today_log,
+             daily_log: daily_log,
+             daily_logs_by_day: daily_logs_by_day,
+             just_submitted: just_submitted %>
+<% end %>

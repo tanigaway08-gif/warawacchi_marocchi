@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title><%= content_for(:title) || "わらわっち ＆ まろっち｜Tatooo式ダイエット 7日間習慣化日記" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen text-amber-50 flex flex-col bg-slate-950 bg-cover bg-center bg-fixed"
+        style="background-image: linear-gradient(rgba(14, 10, 24, 0.72), rgba(14, 10, 24, 0.80)), url('<%= asset_path("pixel/bg_heian_room.png") %>');"
+        data-controller="modal">
+    <!-- ヘッダー -->
+    <header class="bg-slate-950/90 border-b-2 border-amber-500/60 sticky top-0 z-30 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <%= link_to root_path, class: "flex items-center gap-2 hover:opacity-90 transition" do %>
+          <span class="text-amber-300 font-bold tracking-wider text-base sm:text-lg">
+            わらわっち ＆ まろっち <span class="text-amber-100/90 text-sm sm:text-base">7日間習慣化日記</span>
+          </span>
+        <% end %>
+
+        <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+          <button type="button"
+                  data-action="click->modal#open"
+                  class="text-amber-200 hover:text-amber-100 underline underline-offset-4 cursor-pointer">
+            あそびかた
+          </button>
+          <% if defined?(@challenge) && @challenge&.persisted? %>
+            <%= link_to "新しく始める",
+                        root_path(new: 1),
+                        class: "text-amber-200/80 hover:text-amber-100 transition" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <!-- フラッシュメッセージ -->
+    <div id="flash_area" class="max-w-6xl w-full mx-auto px-4 pt-4">
+      <% if notice.present? %>
+        <div class="mb-3 px-4 py-3 rounded-lg bg-emerald-950/90 border border-emerald-400/70 text-emerald-100 text-sm shadow">
+          <%= notice %>
+        </div>
+      <% end %>
+      <% if alert.present? %>
+        <div class="mb-3 px-4 py-3 rounded-lg bg-rose-950/90 border border-rose-400/70 text-rose-100 text-sm shadow">
+          <%= alert %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-4 sm:py-6">
+      <%= yield %>
+    </main>
+
+    <!-- フッター（免責表記） -->
+    <footer class="mt-8 bg-slate-950/90 border-t border-amber-500/40 py-5 px-4 text-center text-xs text-amber-100/70">
+      <p class="max-w-3xl mx-auto leading-relaxed">
+        ※本アプリは管理栄養士が考案した「Tatooo式ダイエット」をベースに、健康的な生活習慣のサポートを目的としたアプリです。医療行為や治療を目的としたものではありません。持病のある方や体調に不安がある方は、医師・管理栄養士等の専門家にご相談のうえご活用ください。
+      </p>
+      <p class="mt-1 text-amber-100/60">
+        ※会員登録・メールアドレス等の個人情報は一切収集・保存しておりません。
+      </p>
+      <p class="mt-2 text-amber-200/50">&copy; <%= Time.current.year %> わらわっち ＆ まろっち</p>
+    </footer>
+
+    <!-- あそびかたモーダル -->
+    <div data-modal-target="dialog"
+         data-action="click->modal#backdropClose"
+         class="hidden fixed inset-0 z-50 bg-black/75 items-center justify-center p-4">
+      <div class="heian-panel rounded-xl max-w-lg w-full p-6 text-amber-50 relative max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-amber-500/40 pb-3 mb-4">
+          <h2 class="text-lg font-bold text-amber-300">あそびかた（Tatooo式ダイエット 7日間の掟）</h2>
+          <button type="button" data-action="click->modal#close" class="text-amber-200 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+        </div>
+        <ul class="space-y-3 text-sm leading-relaxed text-amber-50/90 list-disc pl-5">
+          <li><strong>ログイン不要：</strong>始めるとあなた専用のURLが発行されます。ブックマークしておくと安心です。</li>
+          <li><strong>毎日の食事報告：</strong>翁トイプードルが説く10の食事ルールを実践し、毎日「活動を報告する」を押しましょう。</li>
+          <li><strong>隠し減点方式：</strong>未達成の項目があると裏側でパートナーの「怒りゲージ」が上がります（基本の掟ほど怒りやすいので要注意！）。</li>
+          <li><strong>運動とチートデイ：</strong>運動は任意で、実践すると怒りゲージを下げられます。チートデイは7日間で2回まで食事の減点を免除できます。</li>
+          <li><strong>帰宅条件：</strong>怒りゲージが100に達するか、<strong>1日でも報告を忘れるとパートナーは置き手紙を残して帰ってしまいます</strong>。7日間完走を目指しましょう！</li>
+        </ul>
+        <div class="mt-5 text-center">
+          <button type="button" data-action="click->modal#close" class="heian-gold-btn px-6 py-2 rounded-lg font-bold text-amber-100 cursor-pointer">
+            心得た！
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

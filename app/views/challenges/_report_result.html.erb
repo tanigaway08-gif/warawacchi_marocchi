@@ -1,0 +1,76 @@
+<%
+  meta = challenge.partner_meta
+  missed_items = today_log.prioritized_missed_items(limit: 2)
+  scold_key = challenge.warawacchi? ? :warawacchi_scold : :marocchi_scold
+%>
+
+<div class="space-y-5">
+  <!-- 本日の報告サマリー -->
+  <div class="rounded-xl p-4 bg-slate-900/80 border border-amber-400/50">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <span class="text-sm font-bold text-amber-300">
+        ✓ <%= today_log.day_number %>日目の報告を受け付けたぞ！
+      </span>
+      <% if today_log.is_cheat_day? %>
+        <span class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 text-xs font-bold">チートデイ適用</span>
+      <% else %>
+        <span class="text-xs text-amber-100/90">
+          食事の掟 達成：<strong><%= today_log.achieved_count %> / <%= TatoooDiet::Rules::CHECK_ITEMS.size %></strong> 項目
+        </span>
+      <% end %>
+    </div>
+
+    <% if today_log.exercised? %>
+      <p class="text-xs text-emerald-300 font-bold mt-1">
+        ✨ 運動の報告により、パートナーの機嫌が少し良くなったようじゃ！
+      </p>
+    <% end %>
+  </div>
+
+  <!-- 未達成項目に応じた翁＆パートナーの栄養学的アドバイス（点数非表示） -->
+  <% if missed_items.any? %>
+    <div class="rounded-xl p-4 bg-rose-950/50 border border-rose-400/50 space-y-3">
+      <div class="flex items-center gap-2">
+        <%= image_tag "pixel/okina_poodle_strict.png",
+                      alt: "翁の喝",
+                      class: "pixel-art w-12 h-12 object-contain shrink-0" %>
+        <div>
+          <h3 class="text-sm font-bold text-rose-200">翁と<%= meta[:name] %>からの振り返り助言</h3>
+          <p class="text-xs text-rose-100/75">今日できなかった中で、明日に向けて特に意識すべき項目じゃ！</p>
+        </div>
+      </div>
+
+      <% missed_items.each do |item| %>
+        <div class="rounded-lg bg-slate-950/75 border border-rose-400/30 p-3.5 space-y-1.5 text-xs sm:text-sm">
+          <p class="font-bold text-amber-300">・未達成：<%= item[:label] %></p>
+          <p class="text-amber-50/95">
+            <strong class="text-rose-300"><%= meta[:name] %>：</strong>「<%= item[scold_key] %>」
+          </p>
+          <p class="text-emerald-200/90">
+            <strong class="text-emerald-300">翁の解説：</strong>「<%= item[:okina_advice] %>」
+          </p>
+        </div>
+      <% end %>
+    </div>
+  <% elsif today_log.is_cheat_day? %>
+    <div class="rounded-xl p-4 bg-amber-950/50 border border-amber-400/50 text-sm text-amber-100 leading-relaxed">
+      <strong class="text-amber-300 block mb-1">翁より：</strong>
+      「チートデイは心を休める大切な一日じゃ。罪悪感を持たずにしっかり楽しみ、明日からまた食事の型へ戻せば良いのじゃよ！」
+    </div>
+  <% else %>
+    <div class="rounded-xl p-4 bg-emerald-950/50 border border-emerald-400/50 text-sm text-emerald-100 leading-relaxed">
+      <strong class="text-emerald-300 block mb-1">翁より：</strong>
+      「ほっほっほ、見事なパーフェクトじゃ！管理栄養士のワシも太鼓判を押すぞよ。この調子で明日も続けるのじゃ！」
+    </div>
+  <% end %>
+
+  <!-- 次の日への案内 -->
+  <div class="rounded-xl p-4 bg-slate-900/70 border border-amber-500/30 text-center">
+    <p class="text-sm font-bold text-amber-200">
+      本日の修行は完了じゃ！明日（<%= today_log.day_number + 1 %>日目）も忘れずに報告するのだぞ。
+    </p>
+    <p class="text-xs text-amber-100/70 mt-1">
+      ※1日でも報告を忘れると、パートナーが帰ってしまうのでご注意を。
+    </p>
+  </div>
+</div>

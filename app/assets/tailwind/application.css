@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .pixel-art {
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .heian-panel {
+    background-color: rgba(20, 14, 28, 0.88);
+    border: 2px solid #c9a24d;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 232, 163, 0.25);
+  }
+
+  .heian-gold-btn {
+    background: linear-gradient(180deg, #8b1e2d 0%, #5c0f1b 100%);
+    border: 2px solid #e2be69;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 232, 163, 0.4);
+  }
+
+  .heian-gold-btn:hover {
+    background: linear-gradient(180deg, #a62639 0%, #701422 100%);
+  }
+
+  .speech-bubble {
+    background-color: #fffdf7;
+    color: #1f1726;
+    border: 2px solid #2d1f3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+}

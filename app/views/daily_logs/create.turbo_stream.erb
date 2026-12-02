@@ -1,0 +1,14 @@
+<%= turbo_stream.update "challenge_main" do %>
+  <%= render "challenges/main",
+             challenge: @challenge,
+             today_log: @today_log,
+             daily_log: @daily_log,
+             daily_logs_by_day: @daily_logs_by_day,
+             just_submitted: @just_submitted %>
+<% end %>
+
+<% if Rails.env.development? %>
+  <%= turbo_stream.update "debug_bar" do %>
+    <%= render "challenges/debug_bar", challenge: @challenge %>
+  <% end %>
+<% end %>

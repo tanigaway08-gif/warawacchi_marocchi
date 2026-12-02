@@ -1,0 +1,84 @@
+<%
+  exporter = TatoooDiet::CalendarExporter.new(
+    challenge,
+    challenge_url: challenge_url(challenge),
+    hour: TatoooDiet::CalendarExporter::DEFAULT_HOUR
+  )
+  meta = challenge.partner_meta
+  event_title = "【#{meta[:name]}】Tatooo式ダイエット 本日の報告"
+  partner_speech =
+    if challenge.warawacchi?
+      "1日でも報告を忘れるとわらわは都へ帰ってしまうぞ！今のうちに本日の活動を報告せよ！"
+    else
+      "1日でも報告を忘れるとまろは屋敷へ帰ってしまうでおじゃる！今のうちに本日の活動を報告するのじゃ！"
+    end
+  event_details = "#{partner_speech}\n\n▼あなた専用の報告ページはこちら\n#{challenge_url(challenge)}"
+%>
+
+<details class="heian-panel rounded-2xl p-4 sm:p-5 border-amber-500/40"
+         data-controller="calendar-reminder"
+         data-calendar-reminder-start-date-value="<%= exporter.start_date.strftime('%Y%m%d') %>"
+         data-calendar-reminder-repeat-count-value="<%= exporter.repeat_count %>"
+         data-calendar-reminder-title-value="<%= event_title %>"
+         data-calendar-reminder-details-value="<%= event_details %>"
+         data-calendar-reminder-ics-base-url-value="<%= calendar_challenge_path(challenge, format: :ics) %>">
+  <summary class="cursor-pointer list-none flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="text-lg">📅</span>
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-amber-200">
+          自分のカレンダーにリマインド登録（メアド・個人情報不要）
+        </h3>
+        <p class="text-xs text-amber-100/75">
+          報告忘れによる「即帰宅」を防止！残り<%= exporter.repeat_count %>日分の予定を専用URL付きで登録できます
+        </p>
+      </div>
+    </div>
+    <span class="text-xs text-amber-300 underline underline-offset-4 shrink-0">開く</span>
+  </summary>
+
+  <div class="mt-4 pt-4 border-t border-amber-500/30 space-y-4">
+    <p class="text-xs text-emerald-200/90 bg-emerald-950/60 border border-emerald-400/40 rounded-lg px-3 py-2 leading-relaxed">
+      🔒 <strong>個人情報は一切お預かりしません：</strong>メールアドレス登録は不要です。お使いのスマホやPCのカレンダーへ直接予定を登録するため安心してご利用いただけます。
+    </p>
+
+    <!-- 時刻選択 -->
+    <div>
+      <label for="calendar_reminder_hour" class="block text-xs font-bold text-amber-200 mb-1.5">
+        毎日リマインドしたい時間を選ぶ（残り<%= exporter.repeat_count %>日間・<%= exporter.start_date.strftime('%m/%d') %>開始）
+      </label>
+      <select id="calendar_reminder_hour"
+              data-calendar-reminder-target="hourSelect"
+              data-action="change->calendar-reminder#updateLinks"
+              class="w-full sm:w-56 rounded-lg bg-slate-900/90 border border-amber-500/50 px-3 py-2 text-sm text-amber-50 focus:outline-none focus:border-amber-300 cursor-pointer">
+        <% (0..23).each do |h| %>
+          <option value="<%= h %>" <%= "selected" if h == TatoooDiet::CalendarExporter::DEFAULT_HOUR %>>
+            毎日 <%= format("%02d", h) %>:00 に通知
+          </option>
+        <% end %>
+      </select>
+    </div>
+
+    <!-- 2種類のカレンダー登録ボタン -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="<%= exporter.google_calendar_url %>"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-calendar-reminder-target="googleLink"
+         class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-blue-300/60 shadow transition text-center">
+        <span>📆 Googleカレンダーに登録</span>
+      </a>
+
+      <a href="<%= calendar_challenge_path(challenge, format: :ics, hour: TatoooDiet::CalendarExporter::DEFAULT_HOUR) %>"
+         data-calendar-reminder-target="icsLink"
+         data-turbo="false"
+         class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm border border-amber-200/80 shadow transition text-center">
+        <span>🍎 iPhone・標準カレンダーに登録</span>
+      </a>
+    </div>
+
+    <p class="text-[11px] text-amber-100/70 leading-relaxed">
+      ※予定のメモ欄に「あなた専用の報告URL」が自動で入るため、通知からそのまま専用画面を開けます（ブックマーク代わりにも便利です）。
+    </p>
+  </div>
+</details>

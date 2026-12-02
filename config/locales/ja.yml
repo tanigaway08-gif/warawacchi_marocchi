@@ -1,0 +1,14 @@
+ja:
+  activerecord:
+    models:
+      challenge: 7日間の修行
+      daily_log: 本日の報告
+    attributes:
+      challenge:
+        partner: パートナー
+        reminder_email: 通知先メールアドレス
+        reminder_hour: 通知希望時刻
+      daily_log:
+        day_number: 挑戦日数
+        logged_on: 報告日
+        is_cheat_day: チートデイ

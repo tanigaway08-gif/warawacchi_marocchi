@@ -1,0 +1,16 @@
+<% content_for :title, "Tatooo式ダイエット #{ @challenge.display_day_number }日目｜#{ @challenge.partner_meta[:name] }" %>
+
+<div id="challenge_main">
+  <%= render "challenges/main",
+             challenge: @challenge,
+             today_log: @today_log,
+             daily_log: @daily_log,
+             daily_logs_by_day: @daily_logs_by_day,
+             just_submitted: false %>
+</div>
+
+<% if Rails.env.development? %>
+  <div id="debug_bar">
+    <%= render "challenges/debug_bar", challenge: @challenge %>
+  </div>
+<% end %>

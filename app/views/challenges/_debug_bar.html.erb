@@ -1,0 +1,18 @@
+<div class="mt-8 rounded-xl bg-slate-900/95 border-2 border-dashed border-cyan-400/70 p-4 text-xs text-cyan-100">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="space-y-1">
+      <span class="px-2 py-0.5 rounded bg-cyan-500 text-slate-950 font-bold mr-2">DEV ONLY</span>
+      <span>仮想日付: <strong><%= challenge.effective_today.strftime("%Y-%m-%d") %></strong></span> /
+      <span>経過日数: <strong><%= challenge.current_day_number %>日目</strong></span> /
+      <span>ステータス: <strong><%= challenge.status %></strong></span> /
+      <span>裏怒りスコア: <strong><%= challenge.anger_score %></strong></span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <%= button_to "【開発用】日付を1日進める ⏩",
+                    challenge_advance_day_path(challenge),
+                    method: :post,
+                    class: "px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold cursor-pointer transition" %>
+    </div>
+  </div>
+</div>

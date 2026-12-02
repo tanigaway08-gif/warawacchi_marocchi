@@ -1,0 +1,71 @@
+<%= form_with model: [challenge, daily_log],
+              url: challenge_daily_logs_path(challenge),
+              data: { controller: "cheat-day" },
+              class: "space-y-5" do |f| %>
+
+  <!-- 食事の掟（全10項目／点数・難易度は一切表示しない） -->
+  <div>
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="text-sm font-bold text-amber-300">【食事の掟】（今日できたものにチェック！）</h3>
+      <span data-cheat-day-target="notice"
+            class="hidden px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-bold">
+        チートデイ免除中！
+      </span>
+    </div>
+
+    <div data-cheat-day-target="mealSection"
+         class="space-y-2 transition-opacity duration-200">
+      <% TatoooDiet::Rules::CHECK_ITEMS.each_with_index do |item, index| %>
+        <label class="flex items-center gap-3 p-3 rounded-lg bg-slate-900/75 hover:bg-slate-800/85 border border-amber-500/25 cursor-pointer transition">
+          <%= f.check_box item[:key],
+                          class: "w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0" %>
+          <span class="text-sm sm:text-base text-amber-50 select-none">
+            <span class="text-amber-300/70 font-mono text-xs mr-1.5"><%= index + 1 %>.</span><%= item[:label] %>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- おまけ：運動（任意・加点要素／回復点数は非表示） -->
+  <div class="rounded-xl p-3.5 bg-emerald-950/50 border border-emerald-400/50">
+    <h3 class="text-xs font-bold text-emerald-300 mb-2">【おまけ・任意】やらなくても減点なし</h3>
+    <label class="flex items-center gap-3 cursor-pointer">
+      <%= f.check_box :exercised,
+                      class: "w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" %>
+      <span class="text-sm font-bold text-emerald-100 select-none">
+        今日は運動した！ <span class="text-xs font-normal text-emerald-200/90">（怒りゲージを減らせるチャンスじゃ！）</span>
+      </span>
+    </label>
+  </div>
+
+  <!-- チートデイ（7日間で2回まで） -->
+  <div class="rounded-xl p-3.5 bg-amber-950/40 border border-amber-400/50">
+    <h3 class="text-xs font-bold text-amber-300 mb-2">【チートデイ（免除）】</h3>
+    <% if challenge.can_use_cheat_day? %>
+      <label class="flex items-center gap-3 cursor-pointer">
+        <%= f.check_box :is_cheat_day,
+                        data: { cheat_day_target: "toggle", action: "change->cheat-day#update" },
+                        class: "w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0" %>
+        <span class="text-sm text-amber-100 select-none">
+          <strong>本日はチートデイにする</strong>
+          <span class="text-xs text-amber-200/80 block sm:inline">（残り<%= challenge.remaining_cheat_days %>回・今日の食事ペナルティを免除）</span>
+        </span>
+      </label>
+    <% else %>
+      <p class="text-xs text-amber-200/60">
+        ※チートデイ（7日間で2回まで）はすべて使用済みです。
+      </p>
+    <% end %>
+  </div>
+
+  <!-- 報告送信ボタン -->
+  <div class="pt-2">
+    <%= f.submit "本日の活動を翁とパートナーに報告する！",
+                 data: { turbo_submits_with: "報告を判定中..." },
+                 class: "heian-gold-btn w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-amber-100 tracking-wide transition cursor-pointer" %>
+    <p class="mt-2 text-center text-xs text-amber-200/70">
+      ※1日の報告は1回のみです。送信するとパートナーが判定します。
+    </p>
+  </div>
+<% end %>
