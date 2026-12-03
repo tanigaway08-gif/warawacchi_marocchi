@@ -30,7 +30,7 @@ class ChallengesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を用意する」を達成しました！（怒りゲージ -5）" }
+      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を用意する」を達成しました！" }
     end
   end
 
@@ -39,14 +39,14 @@ class ChallengesController < ApplicationController
     @prep_updated = @challenge.complete_weight_scale_ready!
     @prep_speech =
       if @challenge.warawacchi?
-        "ほう、体重計を出したか！毎朝乗る覚悟はできたようじゃな（怒りゲージ -5）"
+        "ほう、体重計を出したか！毎朝乗る覚悟はできたようじゃな！"
       else
-        "体重計を目に入る場所へ置いたでおじゃるか！本気度が見えて嬉しいでおじゃる（怒りゲージ -5）"
+        "体重計を目に入る場所へ置いたでおじゃるか！本気度が見えて嬉しいでおじゃる！"
       end
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to challenge_path(@challenge), notice: "「体重計を目に入る場所に置く」を達成しました！（怒りゲージ -5）" }
+      format.html { redirect_to challenge_path(@challenge), notice: "「体重計を目に入る場所に置く」を達成しました！" }
     end
   end
 

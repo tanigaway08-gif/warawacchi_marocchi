@@ -4,13 +4,21 @@
               class: "space-y-5" do |f| %>
 
   <!-- 食事の掟（全10項目／点数・難易度は一切表示しない） -->
-  <div>
-    <div class="flex items-center justify-between mb-2">
+  <div data-controller="check-all">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
       <h3 class="text-sm font-bold text-amber-300">【食事の掟】（今日できたものにチェック！）</h3>
-      <span data-cheat-day-target="notice"
-            class="hidden px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-bold">
-        チートデイ免除中！
-      </span>
+      <div class="flex items-center gap-2">
+        <span data-cheat-day-target="notice"
+              class="hidden px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 text-xs font-bold">
+          チートデイ免除中！
+        </span>
+        <button type="button"
+                data-check-all-target="button"
+                data-action="click->check-all#toggle"
+                class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-200 text-xs font-bold transition cursor-pointer">
+          すべてにチェック
+        </button>
+      </div>
     </div>
 
     <p class="text-xs text-amber-100/90 bg-amber-950/60 border border-amber-500/40 rounded-lg px-3 py-2 mb-3 leading-relaxed">
@@ -23,6 +31,7 @@
       <% TatoooDiet::Rules::CHECK_ITEMS.each_with_index do |item, index| %>
         <label class="flex items-center gap-3 p-3 rounded-lg bg-slate-900/75 hover:bg-slate-800/85 border border-amber-500/25 cursor-pointer transition">
           <%= f.check_box item[:key],
+                          data: { check_all_target: "checkbox", action: "change->check-all#sync" },
                           class: "w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0" %>
           <span class="text-sm sm:text-base text-amber-50 select-none">
             <span class="text-amber-300/70 font-mono text-xs mr-1.5"><%= index + 1 %>.</span><%= item[:label] %>

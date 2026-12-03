@@ -6,7 +6,7 @@ module ApplicationHelper
     when "marocchi"
       "【祝・7日間完走】まろっちとTatooo式ダイエットを達成！"
     else
-      "わらわっち ＆ まろっち 7日間習慣化日記｜Tatooo式ダイエット"
+      "わらわっち ＆ まろっち 7日間習慣化修行｜Tatooo式ダイエット"
     end
   end
 

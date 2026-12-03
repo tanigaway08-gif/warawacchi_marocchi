@@ -25,7 +25,7 @@ module ChallengesHelper
     if Rails.env.production?
       root_url(cleared: challenge.partner)
     else
-      "https://warawacchi-marocchi/?cleared=#{challenge.partner}"
+      "https://warawacchi-marocchi.onrender.com/?cleared=#{challenge.partner}"
     end
 
     params = {
