@@ -1,0 +1,109 @@
+<!-- Tatooo式とはモーダル -->
+<div data-modal-target="dialog"
+     data-modal-id="about"
+     data-action="click->modal#backdropClose"
+     class="hidden fixed inset-0 z-50 bg-black/75 items-center justify-center p-3 sm:p-4">
+  <div class="heian-panel rounded-xl max-w-2xl w-full text-amber-50 relative max-h-[85vh] flex flex-col overflow-hidden">
+    <!-- 固定ヘッダー -->
+    <div class="flex items-center justify-between gap-3 border-b border-amber-500/40 px-5 sm:px-6 py-4 bg-slate-950/95 shrink-0">
+      <h2 class="text-base sm:text-lg font-bold text-amber-300">
+        🏯 このアプリと「Tatooo式ダイエット」について
+      </h2>
+      <button type="button"
+              data-action="click->modal#close"
+              class="text-amber-200 hover:text-white text-2xl leading-none cursor-pointer px-1 shrink-0">&times;</button>
+    </div>
+
+    <!-- スクロールする本文エリア -->
+    <div class="overflow-y-auto p-5 sm:p-6 space-y-6 text-sm leading-relaxed text-amber-50/90">
+      <!-- 主旨 -->
+      <section class="space-y-2.5">
+        <h3 class="text-sm sm:text-base font-bold text-amber-300 border-l-4 border-amber-400 pl-2.5">
+          💬 このアプリを作った想い
+        </h3>
+
+        <div class="rounded-lg bg-pink-950/35 border border-pink-400/35 p-3">
+          <div class="text-xs font-bold text-pink-300 mb-1">わらわっち</div>
+          <p>「ふむ、よう参ったな！そなた、『痩せたい』と思いながらも、厳しい食事制限や辛い我慢で三日坊主になったことはないか？」</p>
+        </div>
+
+        <div class="rounded-lg bg-purple-950/35 border border-purple-400/35 p-3">
+          <div class="text-xs font-bold text-purple-300 mb-1">まろっち</div>
+          <p>「せっかく決意しても、苦しいだけのダイエットは続かぬもの。一人で黙々と取り組むのも寂しいでおじゃるな。」</p>
+        </div>
+
+        <div class="rounded-lg bg-amber-950/45 border border-amber-400/45 p-3">
+          <div class="text-xs font-bold text-amber-300 mb-1">🐶 翁トイプードル</div>
+          <p>
+            「ふぉっふぉっ、そこがこのアプリを作った主旨じゃ！生みの親である <strong class="text-amber-200">Tatooo</strong> は、<strong class="text-amber-200">管理栄養士の資格を持ち、特定保健指導の経験</strong>もあるのじゃ。その経験から『本当にダイエットに効果がある！』と確信した項目だけを厳選して詰め込んだぞよ！」
+          </p>
+          <p class="mt-2">
+            「ダイエットで何よりも大切なのは<strong class="text-amber-200">『習慣化』</strong>。そして習慣の土台を作るうえで一番大切なのが<strong class="text-amber-200">『最初の7日間』</strong>なのじゃ。『苦行ではなく、楽しんでダイエットができるアプリにしたい』という想いから、わらわっち達と歩む7日間修行が生まれたのじゃよ！」
+          </p>
+        </div>
+      </section>
+
+      <!-- Tatooo式ダイエットの5つの特徴 -->
+      <section class="space-y-3">
+        <h3 class="text-sm sm:text-base font-bold text-amber-300 border-l-4 border-amber-400 pl-2.5">
+          🍚 Tatooo式ダイエット 5つの特徴
+        </h3>
+
+        <div class="rounded-lg bg-slate-900/75 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="font-bold text-amber-200">① 運動よりも、まずは「食事」が大切！</div>
+          <p class="text-xs text-pink-200">わらわっち：「毎日必死に走ったり筋トレしたりせねばならぬのか？」</p>
+          <p>
+            <strong class="text-amber-300">翁：</strong>「体重を落とす土台は『運動よりも食事』じゃ！ご飯や菓子パンのカロリーを運動だけで消費するのは大変じゃから、まずは日々の食事を整えることが一番の近道ぞよ。」
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-slate-900/75 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="font-bold text-amber-200">② 「体重測定」と「ご飯の計量」で自分の現在地を知る</div>
+          <p class="text-xs text-purple-200">まろっち：「まずは何から始めればよいでおじゃるか？」</p>
+          <p>
+            <strong class="text-amber-300">翁：</strong>「毎朝の体重測定と、毎食のご飯を秤で量ることじゃ！『だいたい』という感覚ではなく数値で自分の状態を知ることが、すべての始まりぞよ。」
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-slate-900/75 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="font-bold text-amber-200">③ ご飯・間食・甘い飲み物の3つだけで「1日300〜500kcal減」！</div>
+          <p>
+            <strong class="text-amber-300">翁：</strong>「通常時よりご飯を10%（10〜20g）減らし、お菓子を1日100kcalまでにして、甘い飲み物をやめるだけで<strong class="text-amber-200">1日に300〜500kcalも自然と減らせる</strong>のじゃ！無理なく続ければ楽に効果が出るぞよ。」
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-slate-900/75 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="font-bold text-amber-200">④ プラスアルファの「運動」でさらに効果アップ！</div>
+          <p>
+            <strong class="text-amber-300">翁：</strong>「食事を整えたうえでプラスアルファの運動を加えれば、より高い効果と代謝アップが期待できるぞ！このアプリでも減点なしの『ご褒美枠』にしておるぞい。」
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-slate-900/75 border border-amber-500/30 p-3.5 space-y-1.5">
+          <div class="font-bold text-amber-200">⑤ ダイエットだけじゃない！血糖値や血圧の改善にも</div>
+          <p>
+            <strong class="text-amber-300">翁：</strong>「野菜から食べ始める習慣や甘い飲み物を控える取り組みは、痩せるだけでなく<strong class="text-amber-200">血糖値の急上昇を抑え、血圧などの生活習慣の改善にも効果的</strong>じゃ。将来の健康を守る一生モノの型になるぞよ！」
+          </p>
+        </div>
+      </section>
+
+      <!-- 使い方のポイント -->
+      <section class="rounded-lg bg-slate-900/60 border border-amber-500/30 p-3.5 space-y-1.5 text-xs sm:text-sm">
+        <div class="font-bold text-amber-300">🎮 7日間修行の楽しみ方</div>
+        <ul class="list-disc pl-5 space-y-1 text-amber-50/85">
+          <li>ログイン・メアド登録不要！専用URLをブックマークするだけで再開できます。</li>
+          <li>最初は「半信半疑モード」からスタート。秤と体重計を用意して本気を見せましょう。</li>
+          <li>毎日10の食事の掟を報告し、週2回のチートデイや運動・手作り弁当ボーナスも活用しながら7日間完走を目指します！</li>
+        </ul>
+      </section>
+
+      <div class="pt-2 text-center">
+        <button type="button"
+                data-action="click->modal#close"
+                class="heian-gold-btn px-6 py-2 rounded-lg font-bold text-amber-100 cursor-pointer">
+          いざ、修行へ！
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

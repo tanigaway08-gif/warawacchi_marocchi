@@ -43,7 +43,7 @@ module TatoooDiet
       },
       {
         key: :ate_two_veggies_each_meal,
-        label: "毎食1品1以上の野菜の副菜を食べる",
+        label: "毎食1品以上の野菜の副菜を食べる",
         tier: :hard,
         penalty: TIER_PENALTIES[:hard],
         warawacchi_scold: "野菜1品以上は難関じゃが、具だくさん味噌汁やミニトマトを頼れば攻略できるぞ！",

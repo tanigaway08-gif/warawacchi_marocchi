@@ -25,8 +25,12 @@ module TatoooDiet
 
     # Googleカレンダー一括登録用URL
     def google_calendar_url
-      start_dt = format_local_datetime(start_date, @hour, 0)
-      end_dt   = format_local_datetime(start_date, @hour, DURATION_MINUTES)
+      jst = ActiveSupport::TimeZone["Asia/Tokyo"]
+      start_time = jst.local(start_date.year, start_date.month, start_date.day, @hour, 0)
+      end_time   = start_time + DURATION_MINUTES.minutes
+
+      start_dt = start_time.utc.strftime("%Y%m%dT%H%M%SZ")
+      end_dt   = end_time.utc.strftime("%Y%m%dT%H%M%SZ")
 
       query = URI.encode_www_form(
         action: "TEMPLATE",
@@ -37,7 +41,8 @@ module TatoooDiet
         details: event_description
       )
 
-      "https://calendar.google.com/calendar/render?#{query}"
+      # calendar.google.com だとスマホアプリが直接開いて recur が無視されやすいため www.google.com を使用
+      "https://www.google.com/calendar/render?#{query}"
     end
 
     # iPhone・Mac・Outlook等の標準カレンダー用 .ics データ（RFC 5545準拠）

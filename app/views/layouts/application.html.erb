@@ -25,11 +25,12 @@
 
   <body class="min-h-screen text-amber-50 flex flex-col bg-slate-950 bg-cover bg-center bg-fixed"
         style="background-image: linear-gradient(rgba(14, 10, 24, 0.72), rgba(14, 10, 24, 0.80)), url('<%= asset_path("pixel/bg_heian_room.png") %>');"
-        data-controller="modal">
+        data-controller="modal"
+        data-action="keydown@window->modal#closeWithKeyboard">
     <!-- ヘッダー -->
     <header class="bg-slate-950/90 border-b-2 border-amber-500/60 sticky top-0 z-30 backdrop-blur">
       <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
-        <%= link_to root_path, class: "flex flex-col sm:flex-row sm:items-baseline sm:gap-2 leading-tight min-w-0 hover:opacity-90 transition" do %>
+        <%= link_to root_path, class: "flex flex-col lg:flex-row sm:items-baseline sm:gap-2 leading-tight min-w-0 hover:opacity-90 transition" do %>
           <span class="text-amber-300 font-bold tracking-wide text-[13px] sm:text-lg whitespace-nowrap">
             わらわっち ＆ まろっち
           </span>
@@ -38,16 +39,37 @@
           </span>
         <% end %>
 
-        <nav class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <nav class="flex items-center gap-1 sm:gap-2.5 shrink-0">
           <button type="button"
                   data-action="click->modal#open"
+                  data-modal-id-param="about"
+                  class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-amber-400/50 text-amber-200 hover:bg-amber-400/15 hover:text-amber-100 text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer transition">
+            Tatooo式とは
+          </button>
+          <button type="button"
+                  data-action="click->modal#open"
+                  data-modal-id-param="howto"
                   class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-amber-400/50 text-amber-200 hover:bg-amber-400/15 hover:text-amber-100 text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer transition">
             あそびかた
           </button>
           <% if defined?(@challenge) && @challenge&.persisted? %>
-            <%= link_to "新しく始める",
-                        root_path(new: 1),
-                        class: "px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-100 hover:bg-amber-500/35 text-[11px] sm:text-sm font-bold whitespace-nowrap transition" %>
+            <%
+              new_challenge_confirm =
+                if @challenge.active?
+                  "現在進行中の修行の記録が見られなくなってしまいますが、本当に新しく始めますか？\n（※今の専用URLをブックマークしておけば後から再開できます）"
+                elsif @challenge.cleared?
+                  "現在のクリア画面（感状・記念壁紙）を閉じて、新しく修行を始めますか？\n（※壁紙の保存がまだの場合は先に保存してください）"
+                end
+            %>
+            <%= button_to "新しく始める",
+                          root_path,
+                          method: :get,
+                          params: { new: 1 },
+                          form: {
+                            class: "inline-flex",
+                            data: (new_challenge_confirm ? { turbo_confirm: new_challenge_confirm } : {})
+                          },
+                          class: "px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-100 hover:bg-amber-500/35 text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer transition" %>
           <% end %>
         </nav>
       </div>
@@ -85,6 +107,7 @@
 
     <!-- あそびかたモーダル -->
     <div data-modal-target="dialog"
+         data-modal-id="howto"
          data-action="click->modal#backdropClose"
          class="hidden fixed inset-0 z-50 bg-black/75 items-center justify-center p-4">
       <div class="heian-panel rounded-xl max-w-lg w-full p-6 text-amber-50 relative max-h-[85vh] overflow-y-auto">
@@ -106,5 +129,7 @@
         </div>
       </div>
     </div>
+
+    <%= render "shared/about_modal" %>
   </body>
 </html>

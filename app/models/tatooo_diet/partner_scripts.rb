@@ -48,20 +48,22 @@ module TatoooDiet
     # 報告送信後のメイン反応セリフ
     def self.result_speech(challenge, daily_log)
       partner = challenge.partner.to_s
+      exercised = daily_log.exercised?
+      bento = daily_log.bonus_bento?
 
       if daily_log.is_cheat_day?
-        return cheat_day_speech(partner, daily_log.exercised?)
+        return cheat_day_speech(partner, exercised, bento)
       end
 
       if daily_log.penalty_points.zero?
-        return perfect_speech(partner, daily_log.exercised?)
+        return perfect_speech(partner, exercised, bento)
       end
 
-      if daily_log.exercised? && daily_log.anger_score_after < daily_log.anger_score_before
-        return recovered_speech(partner)
+      if (exercised || bento) && daily_log.anger_score_after < daily_log.anger_score_before
+        return recovered_speech(partner, exercised, bento)
       end
 
-      scold_by_level(partner, challenge.anger_level)
+      scold_by_level(partner, challenge.anger_level, bento: bento)
     end
 
     # 初回タスク「料理用の秤を買う」達成時のセリフ
@@ -79,12 +81,12 @@ module TatoooDiet
 
       if challenge.failed_missed?
         if partner == "warawacchi"
-          "一日たりとも報告を怠るとは、わらわとの約束を軽んじた証じゃ。\n" \
+          "一日でも報告を怠るとは、わらわとの約束を軽んじた証じゃ。\n" \
           "音沙汰なき者の傍に留まる義理はないゆえ、都へ帰らせてもらう。\n" \
           "真に痩せる覚悟が定まった折に、また出直してまいれ。 ―― わらわっち"
         else
           "一日でも報告を忘れるとは、まろとの雅な約束を反故にしたも同然でおじゃる。\n" \
-          "待ちぼうけは性に合わぬゆえ、これにて屋敷へ帰らせていただく。\n" \
+          "待ちぼうけは性に合わぬゆえ、これにて都へ帰らせていただく。\n" \
           "再び志を立て直したならば、またまろを呼びたまえ。 ―― まろっち"
         end
       else
@@ -111,52 +113,122 @@ module TatoooDiet
       end
     end
 
-    private_class_method def self.cheat_day_speech(partner, exercised)
+    private_class_method def self.cheat_day_speech(partner, exercised, bento)
       if partner == "warawacchi"
         base = "ほほう、本日はチートデイじゃな！たまの息抜きも続ける秘訣と翁が認めておる。存分に楽しむがよい！"
-        exercised ? "#{base} しかも運動までこなすとは…感心じゃ、わらわの機嫌もすっかり良くなったぞ！" : base
+        if exercised && bento
+          "#{base} しかも運動に手作り弁当までこなすとは…感心じゃ、わらわの機嫌もすっかり良くなったぞ！"
+        elsif exercised
+          "#{base} しかも運動までこなすとは…感心じゃ、わらわの機嫌もすっかり良くなったぞ！"
+        elsif bento
+          "#{base} それでいて昼は手作り弁当にしたのか！自炊の心がけ、見事じゃな！"
+        else
+          base
+        end
       else
         base = "本日はチートデイでおじゃるな！心の余白を持つことも長く続ける極意。今日は減点なしで許してやろう！"
-        exercised ? "#{base} なんと運動までしたのか！まろもご満悦でおじゃるよ！" : base
+        if exercised && bento
+          "#{base} なんと運動に手作り弁当までとは！まろも大満足でおじゃるよ！"
+        elsif exercised
+          "#{base} なんと運動までしたのか！まろもご満悦でおじゃるよ！"
+        elsif bento
+          "#{base} それでいて昼は手作り弁当とは！雅な自炊の心意気、あっぱれでおじゃるよ！"
+        else
+          base
+        end
       end
     end
 
-    private_class_method def self.perfect_speech(partner, exercised)
+    private_class_method def self.perfect_speech(partner, exercised, bento)
       if partner == "warawacchi"
-        extra = exercised ? "さらに運動までやり遂げるとは完璧過ぎるわ！" : "すべての掟を守り抜くとは見事じゃ！"
+        extra =
+          if exercised && bento
+            "さらに運動も手作り弁当もやり遂げるとは完璧過ぎるわ！"
+          elsif exercised
+            "さらに運動までやり遂げるとは完璧過ぎるわ！"
+          elsif bento
+            "さらに昼に手作り弁当まで拵えるとは見事じゃ！"
+          else
+            "すべての掟を守り抜くとは見事じゃ！"
+          end
         "ふふん、#{extra} わらわ、そなたのこと少し見直したぞ…！"
       else
-        extra = exercised ? "運動まで加わるとは非の打ち所がないでおじゃる！" : "十の掟をすべて達成とはあっぱれじゃ！"
+        extra =
+          if exercised && bento
+            "運動に手作り弁当まで加わるとは非の打ち所がないでおじゃる！"
+          elsif exercised
+            "運動まで加わるとは非の打ち所がないでおじゃる！"
+          elsif bento
+            "昼に手作り弁当まで用意するとは、まことに雅なあっぱれぶりじゃ！"
+          else
+            "十の掟をすべて達成とはあっぱれじゃ！"
+          end
         "素晴らしい、#{extra} この調子で明日も雅に参ろうぞ！"
       end
     end
 
-    private_class_method def self.recovered_speech(partner)
+    private_class_method def self.recovered_speech(partner, exercised, bento)
       if partner == "warawacchi"
-        "むう、食事に少し抜けはあったが…運動でしっかり取り返してきたな！その心意気、わらわは評価してやろう。"
+        if exercised && bento
+          "むう、食事に少し抜けはあったが…運動と手作り弁当でしっかり取り返してきたな！その努力、わらわは高く評価してやろう。"
+        elsif exercised
+          "むう、食事に少し抜けはあったが…運動でしっかり取り返してきたな！その心意気、わらわは評価してやろう。"
+        else
+          "むう、食事に少し抜けはあったが…昼を手作り弁当にした自炊の努力で取り返したな！その心意気、わらわは評価してやろう。"
+        end
       else
-        "食事には些か課題が残ったが、運動の努力で見事に巻き返したでおじゃるな！まろの機嫌も直ったぞ。"
+        if exercised && bento
+          "食事には些か課題が残ったが、運動と手作り弁当の努力で見事に巻き返したでおじゃるな！まろの機嫌も直ったぞ。"
+        elsif exercised
+          "食事には些か課題が残ったが、運動の努力で見事に巻き返したでおじゃるな！まろの機嫌も直ったぞ。"
+        else
+          "食事には些か課題が残ったが、昼に手作り弁当を用意した心意気で見事に巻き返したでおじゃるな！まろの機嫌も直ったぞ。"
+        end
       end
     end
 
-    private_class_method def self.scold_by_level(partner, anger_level)
+    private_class_method def self.scold_by_level(partner, anger_level, bento: false)
       if partner == "warawacchi"
         case anger_level
         when :angry
-          "なんという体たらくじゃ！わらわの怒りもいよいよ限界に近いぞ…！明日は必ず気を引き締めよ！"
+          if bento
+            "なんという体たらくじゃ！手作り弁当の努力だけは認めるが、わらわの怒りもいよいよ限界に近いぞ…！明日は必ず気を引き締めよ！"
+          else
+            "なんという体たらくじゃ！わらわの怒りもいよいよ限界に近いぞ…！明日は必ず気を引き締めよ！"
+          end
         when :warning
-          "むむっ、いくつか掟が抜けておるぞ！翁の教えをよく聞き、明日はもっと丁寧に食事と向き合うのじゃ。"
+          if bento
+            "むむっ、いくつか掟が抜けておるぞ！昼を手作り弁当にしたのは感心じゃが、翁の教えをよく聞き、明日はもっと丁寧に食事と向き合うのじゃ。"
+          else
+            "むむっ、いくつか掟が抜けておるぞ！翁の教えをよく聞き、明日はもっと丁寧に食事と向き合うのじゃ。"
+          end
         else
-          "まあ、概ねよく頑張っておるな。抜けてしまった項目は明日意識すればよい。翁の助言も聞いておくのじゃぞ。"
+          if bento
+            "まあ、概ねよく頑張っておるな。手作り弁当の心意気も見事じゃ！抜けてしまった項目は明日意識すればよい。翁の助言も聞いておくのじゃぞ。"
+          else
+            "まあ、概ねよく頑張っておるな。抜けてしまった項目は明日意識すればよい。翁の助言も聞いておくのじゃぞ。"
+          end
         end
       else
         case anger_level
         when :angry
-          "むう…これは看過できぬでおじゃるな。まろが帰ってしまう前に、明日は心を入れ替えて励むのじゃぞ！"
+          if bento
+            "むう…手作り弁当の努力は汲み取るが、これは看過できぬでおじゃるな。まろが帰ってしまう前に、明日は心を入れ替えて励むのじゃぞ！"
+          else
+            "むう…これは看過できぬでおじゃるな。まろが帰ってしまう前に、明日は心を入れ替えて励むのじゃぞ！"
+          end
         when :warning
-          "おやおや、掟に綻びが見えておるぞ。翁の助言に耳を傾け、明日は立て直すでおじゃる。"
+          if bento
+            "おやおや、掟に綻びが見えておるぞ。手作り弁当を用意した点は立派でおじゃるが、翁の助言に耳を傾け、明日は立て直すでおじゃる。"
+          else
+            "おやおや、掟に綻びが見えておるぞ。翁の助言に耳を傾け、明日は立て直すでおじゃる。"
+          end
         else
-          "ふむ、おおむね上出来でおじゃるな。やり残した項目は明日の課題として、翁の教えを心に留めておけよ。"
+          if bento
+            "ふむ、おおむね上出来でおじゃるな。昼の手作り弁当も実に雅じゃ！やり残した項目は明日の課題として、翁の教えを心に留めておけよ。"
+          else
+            "ふむ、おおむね上出来でおじゃるな。やり残した項目は明日の課題として、翁の教えを心に留めておけよ。"
+          end
         end
       end
     end

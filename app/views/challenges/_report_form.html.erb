@@ -23,7 +23,7 @@
 
     <p class="text-xs text-amber-100/90 bg-amber-950/60 border border-amber-500/40 rounded-lg px-3 py-2 mb-3 leading-relaxed">
       🍚 <strong class="text-amber-300">7日間ご飯チャレンジ：</strong>
-      パン派のそなたもまずは平日の米を試してみよ！大好きなパンは2日間ある「チートデイ」のご褒美に思い切り楽しんでよいぞ。
+      パン派のそなたもまずは週5日の米を試してみよ！大好きなパンは週に2日間ある「チートデイ」のご褒美に楽しんでよいぞ。
     </p>
 
     <div data-cheat-day-target="mealSection"
@@ -49,7 +49,7 @@
       <%= f.check_box :exercised,
                       class: "w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" %>
       <span class="text-sm font-bold text-emerald-100 select-none">
-        🏃 今日は運動した！ <span class="text-xs font-normal text-emerald-200/90">（怒りゲージを減らせるぞい！）</span>
+        🏃 今日は運動した！ <span class="text-xs font-normal text-emerald-200/90">（運動の努力を称え、怒りゲージを軽減じゃ！）</span>
       </span>
     </label>
 
@@ -72,7 +72,7 @@
                         class: "w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0" %>
         <span class="text-sm text-amber-100 select-none">
           <strong>本日はチートデイにする</strong>
-          <span class="text-xs text-amber-200/80 block sm:inline">（残り<%= challenge.remaining_cheat_days %>回・今日の食事ペナルティ免除＆パン解禁OK！）</span>
+          <span class="text-xs text-amber-200/80 block sm:inline">（残り<%= challenge.remaining_cheat_days %>回・今日の食事ペナルティ免除！）</span>
         </span>
       </label>
     <% else %>
