@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_104828) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_031847) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -18,7 +18,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_104828) do
     t.string "token", null: false
     t.integer "partner", default: 0, null: false
     t.integer "status", default: 0, null: false
-    t.integer "anger_score", default: 0, null: false
+    t.integer "anger_score", default: 10, null: false
     t.date "started_on", null: false
     t.integer "day_offset", default: 0, null: false
     t.boolean "has_scale", default: false, null: false
@@ -29,6 +29,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_104828) do
     t.date "last_reminded_on"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "has_weight_scale_ready", default: false, null: false
     t.index ["status", "reminder_enabled", "reminder_hour"], name: "index_challenges_for_reminders"
     t.index ["token"], name: "index_challenges_on_token", unique: true
   end
@@ -55,6 +56,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_104828) do
     t.integer "anger_score_after", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "bonus_bento", default: false, null: false
+    t.boolean "ate_protein_each_meal", default: false, null: false
     t.index ["challenge_id", "day_number"], name: "index_daily_logs_on_challenge_id_and_day_number", unique: true
     t.index ["challenge_id", "logged_on"], name: "index_daily_logs_on_challenge_id_and_logged_on", unique: true
     t.index ["challenge_id"], name: "index_daily_logs_on_challenge_id"

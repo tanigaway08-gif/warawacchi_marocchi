@@ -6,7 +6,9 @@ Rails.application.routes.draw do
   resources :challenges, param: :token, only: %i[create show] do
     member do
       patch :complete_scale
+      patch :complete_weight_scale
       get :calendar, defaults: { format: :ics }
+      get :wallpaper
     end
 
     resources :daily_logs, only: %i[create]

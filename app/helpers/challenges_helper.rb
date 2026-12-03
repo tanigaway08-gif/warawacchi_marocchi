@@ -10,9 +10,31 @@ module ChallengesHelper
   end
 
   def x_share_url_for_clear(challenge)
-    partner_name = challenge.partner_meta[:name]
-    text = "【感状】#{partner_name}＆翁トイプードルと共に、管理栄養士考案『Tatooo式ダイエット』7日間を完走しました！🎉\n" \
-           "#Tatooo式ダイエット #わらわっちまろっち"
-    "https://twitter.com/intent/tweet?text=#{ERB::Util.url_encode(text)}&url=#{ERB::Util.url_encode(root_url)}"
+    meta = challenge.partner_meta
+    bento_count = challenge.daily_logs.where(bonus_bento: true).count
+    exercise_count = challenge.daily_logs.where(exercised: true).count
+
+    text = <<~TEXT.chomp
+      【祝・7日間完走！】
+      #{meta[:name]}と共に「Tatooo式ダイエット」の7日間修行を達成しました！
+      特製「見守りスマホ壁紙」もゲット🎁
+    TEXT
+
+    # ローカル環境でもリンク動作を確認したい場合は、本番URLをフォールバックに指定可能
+    share_url =
+    if Rails.env.production?
+      root_url(cleared: challenge.partner)
+    else
+      "https://warawacchi-marocchi/?cleared=#{challenge.partner}"
+    end
+
+    params = {
+      text: text,
+      url: share_url,
+      hashtags: "Tatooo式ダイエット,わらわっちまろっち"
+    }
+
+    query = params.map { |k, v| "#{k}=#{ERB::Util.url_encode(v)}" }.join("&")
+    "https://x.com/intent/post?#{query}"
   end
 end

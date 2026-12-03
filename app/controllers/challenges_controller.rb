@@ -1,5 +1,5 @@
 class ChallengesController < ApplicationController
-  before_action :set_challenge, only: %i[show complete_scale calendar]
+  before_action :set_challenge, only: %i[show complete_scale complete_weight_scale calendar wallpaper]
 
   def create
     partner = params[:partner].presence_in(Challenge.partners.keys) || "warawacchi"
@@ -24,12 +24,29 @@ class ChallengesController < ApplicationController
   end
 
   def complete_scale
-    @challenge.update!(has_scale: true)
+    @anger_before = @challenge.anger_score
+    @prep_updated = @challenge.complete_scale!
     @scale_speech = TatoooDiet::PartnerScripts.scale_completed_speech(@challenge.partner)
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を買う」を達成しました！" }
+      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を用意する」を達成しました！（怒りゲージ -5）" }
+    end
+  end
+
+  def complete_weight_scale
+    @anger_before = @challenge.anger_score
+    @prep_updated = @challenge.complete_weight_scale_ready!
+    @prep_speech =
+      if @challenge.warawacchi?
+        "ほう、体重計を出したか！毎朝乗る覚悟はできたようじゃな（怒りゲージ -5）"
+      else
+        "体重計を目に入る場所へ置いたでおじゃるか！本気度が見えて嬉しいでおじゃる（怒りゲージ -5）"
+      end
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to challenge_path(@challenge), notice: "「体重計を目に入る場所に置く」を達成しました！（怒りゲージ -5）" }
     end
   end
 
@@ -45,6 +62,27 @@ class ChallengesController < ApplicationController
     send_data exporter.to_ics,
               filename: "tatooo_diet_7days.ics",
               type: "text/calendar; charset=utf-8",
+              disposition: "attachment"
+  end
+
+  # クリア特典：スマホ壁紙ダウンロード（7日間完走者のみ許可）
+  def wallpaper
+    unless @challenge.cleared?
+      redirect_to challenge_path(@challenge), alert: "記念壁紙は7日間完走した方だけの特典です。"
+      return
+    end
+
+    filename = @challenge.wallpaper_filename
+    file_path = Rails.root.join("app/assets/images/wallpapers", filename)
+
+    unless File.exist?(file_path)
+      redirect_to challenge_path(@challenge), alert: "壁紙ファイルが見つかりませんでした。"
+      return
+    end
+
+    send_file file_path,
+              filename: filename,
+              type: "image/jpeg",
               disposition: "attachment"
   end
 

@@ -5,3 +5,11 @@
 <%= turbo_stream.update "partner_speech_text" do %>
   <%= @scale_speech %>
 <% end %>
+
+<%= turbo_stream.replace "anger_gauge_panel" do %>
+  <%= render "challenges/anger_gauge",
+             challenge: @challenge,
+             gauge_from: @anger_before,
+             gauge_to: @challenge.anger_score,
+             animate: @prep_updated %>
+<% end %>

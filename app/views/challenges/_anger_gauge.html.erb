@@ -1,0 +1,27 @@
+<div id="anger_gauge_panel">
+  <div class="mt-4 bg-slate-950/85 border border-amber-500/50 rounded-xl p-3.5"
+       data-controller="anger-gauge"
+       data-anger-gauge-from-value="<%= gauge_from %>"
+       data-anger-gauge-to-value="<%= gauge_to %>"
+       data-anger-gauge-animate-value="<%= animate %>">
+    <div class="flex items-center justify-between mb-1.5">
+      <span class="text-xs sm:text-sm font-bold text-amber-300">【怒りゲージ】</span>
+      <div class="flex items-center gap-2">
+        <span data-anger-gauge-target="deltaBadge" class="hidden"></span>
+        <span data-anger-gauge-target="value" class="text-sm font-extrabold text-amber-100 tabular-nums">
+          <%= gauge_from %> / <%= TatoooDiet::Rules::MAX_ANGER %>
+        </span>
+      </div>
+    </div>
+
+    <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-amber-500/40">
+      <div data-anger-gauge-target="bar"
+           class="h-full transition-colors duration-500 <%= anger_bar_color_class(gauge_to) %>"
+           style="width: <%= gauge_from %>%;"></div>
+    </div>
+
+    <p class="mt-1.5 text-xs text-amber-200/80">
+      ※100に達するか、1日でも報告を忘れると帰ってしまうぞい！
+    </p>
+  </div>
+</div>

@@ -93,31 +93,11 @@
       </div>
 
       <!-- 怒り（累計減点）ゲージ：事後アニメーション対応 -->
-      <div class="mt-4 bg-slate-950/85 border border-amber-500/50 rounded-xl p-3.5"
-           data-controller="anger-gauge"
-           data-anger-gauge-from-value="<%= gauge_from %>"
-           data-anger-gauge-to-value="<%= gauge_to %>"
-           data-anger-gauge-animate-value="<%= just_submitted %>">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs sm:text-sm font-bold text-amber-300">【怒りゲージ】</span>
-          <div class="flex items-center gap-2">
-            <span data-anger-gauge-target="deltaBadge" class="hidden"></span>
-            <span data-anger-gauge-target="value" class="text-sm font-extrabold text-amber-100 tabular-nums">
-              <%= gauge_from %> / <%= TatoooDiet::Rules::MAX_ANGER %>
-            </span>
-          </div>
-        </div>
-
-        <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-amber-500/40">
-          <div data-anger-gauge-target="bar"
-               class="h-full transition-colors duration-500 <%= anger_bar_color_class(gauge_to) %>"
-               style="width: <%= gauge_from %>%;"></div>
-        </div>
-
-        <p class="mt-1.5 text-xs text-amber-200/80">
-          ※100に達するか、1日でも報告を忘れると帰ってしまうぞい！
-        </p>
-      </div>
+      <%= render "challenges/anger_gauge",
+                 challenge: challenge,
+                 gauge_from: gauge_from,
+                 gauge_to: gauge_to,
+                 animate: just_submitted %>
     </div>
 
     <!-- 翁トイプードルの「日替わりミニコラム（1日目〜7日目）」 -->
@@ -161,7 +141,7 @@
         </span>
       </div>
 
-      <!-- 初回準備タスク（料理用の秤を買う） -->
+      <!-- 初回準備タスク（料理用の秤 ＋ 体重計の設置） -->
       <div id="prep_scale_task" class="mb-5">
         <%= render "challenges/prep_scale_task", challenge: challenge %>
       </div>
@@ -177,7 +157,6 @@
       <% end %>
     </div>
 
-    <!-- フェーズ5でここに「毎日定時リマインド通知設定」パネルを組み込みます -->
     <div id="reminder_panel">
       <%= render "challenges/reminder_panel", challenge: challenge %>
     </div>

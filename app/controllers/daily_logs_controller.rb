@@ -38,6 +38,7 @@ class DailyLogsController < ApplicationController
     params.require(:daily_log).permit(
       :is_cheat_day,
       :exercised,
+      :bonus_bento,
       *TatoooDiet::Rules.check_item_keys
     )
   end

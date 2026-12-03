@@ -60,6 +60,10 @@ class Challenge < ApplicationRecord
     failed_anger? || failed_missed?
   end
 
+  def all_prep_completed?
+    has_scale? && has_weight_scale_ready?
+  end
+
   def anger_level
     return :angry   if anger_score >= 65
     return :warning if anger_score >= 30
@@ -81,12 +85,47 @@ class Challenge < ApplicationRecord
     "pixel/#{partner}_#{partner_mood(latest_log: latest_log)}.png"
   end
 
+  # クリア特典スマホ壁紙のファイル名とアセットパス
+  def wallpaper_filename
+    warawacchi? ? "warawacchi_wallpaper.jpg" : "marocchi_wallpaper.jpg"
+  end
+
+  def wallpaper_asset_path
+    "wallpapers/#{wallpaper_filename}"
+  end
+
   def partner_meta
     TatoooDiet::PartnerScripts.meta(partner)
   end
 
   def today_okina_column
     TatoooDiet::OkinaColumns.for_day(display_day_number)
+  end
+
+  # 初回準備タスク①：料理用の秤を用意する（連打による二重回復を防止）
+  def complete_scale!
+    return false unless active?
+
+    with_lock do
+      return false if has_scale?
+
+      next_anger = (anger_score - TatoooDiet::Rules::PREP_RECOVERY).clamp(0, TatoooDiet::Rules::MAX_ANGER)
+      update!(has_scale: true, anger_score: next_anger)
+    end
+    true
+  end
+
+  # 初回準備タスク②：体重計を目に入る場所に置く（連打による二重回復を防止）
+  def complete_weight_scale_ready!
+    return false unless active?
+
+    with_lock do
+      return false if has_weight_scale_ready?
+
+      next_anger = (anger_score - TatoooDiet::Rules::PREP_RECOVERY).clamp(0, TatoooDiet::Rules::MAX_ANGER)
+      update!(has_weight_scale_ready: true, anger_score: next_anger)
+    end
+    true
   end
 
   # 前日までの未報告を検知したら即帰宅（ゲームオーバー）にする
@@ -105,7 +144,7 @@ class Challenge < ApplicationRecord
     end
   end
 
-  # 毎日の報告を記録し、裏側で減点・運動回復・勝敗を確定する
+  # 毎日の報告を記録し、裏側で減点（初級3回目累積含む）・ボーナス回復・勝敗を確定する
   def record_daily_log!(log_params)
     check_missed_days!
 
@@ -125,6 +164,9 @@ class Challenge < ApplicationRecord
       return nil
     end
 
+    # build前に前日までの保存済みログを確定（初級3回目ペナルティの判定に使用）
+    previous_logs = daily_logs.order(:day_number).to_a
+
     daily_log = daily_logs.build(log_params)
     daily_log.day_number = current_day_number
     daily_log.logged_on  = effective_today
@@ -134,8 +176,8 @@ class Challenge < ApplicationRecord
       return daily_log
     end
 
-    penalty  = TatoooDiet::Rules.calculate_penalty(daily_log)
-    recovery = daily_log.exercised? ? TatoooDiet::Rules::EXERCISE_RECOVERY : 0
+    penalty  = TatoooDiet::Rules.calculate_penalty(daily_log, previous_logs: previous_logs)
+    recovery = TatoooDiet::Rules.calculate_recovery(daily_log)
     before   = anger_score
     after    = (before + penalty - recovery).clamp(0, TatoooDiet::Rules::MAX_ANGER)
 
@@ -174,7 +216,7 @@ class Challenge < ApplicationRecord
     check_missed_days!
   end
 
-  # リマインド対象かどうかの判定（フェーズ5で使用）
+  # リマインド対象かどうかの判定（互換性維持のため残置）
   def needs_reminder_today?(current_date = Time.zone.today)
     return false unless active? && reminder_enabled? && reminder_email.present?
     return false if last_reminded_on == current_date
@@ -186,8 +228,9 @@ class Challenge < ApplicationRecord
   private
 
   def assign_defaults
-    self.token      ||= generate_unique_token
-    self.started_on ||= Time.zone.today
+    self.token       ||= generate_unique_token
+    self.started_on  ||= Time.zone.today
+    self.anger_score   = TatoooDiet::Rules::INITIAL_ANGER if anger_score.nil?
   end
 
   def generate_unique_token

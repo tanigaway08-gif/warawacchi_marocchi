@@ -19,9 +19,14 @@ class DailyLog < ApplicationRecord
     TatoooDiet::Rules.missed_items_prioritized(self).first(limit)
   end
 
-  # パートナーが喜ぶ条件（チートデイ以外で全達成、または運動による回復あり）
+  # パートナーが喜ぶ条件（チートデイ以外で全達成、または運動・手作り弁当による回復あり）
   def delightful?
-    (!is_cheat_day? && penalty_points.zero?) || exercised?
+    (!is_cheat_day? && penalty_points.zero?) || exercised? || bonus_bento?
+  end
+
+  # ボーナス項目を1つでも達成したか（ビュー演出用）
+  def any_bonus?
+    exercised? || bonus_bento?
   end
 
   # 翁の表情判定（未達成があれば「喝！」の厳しめ顔）

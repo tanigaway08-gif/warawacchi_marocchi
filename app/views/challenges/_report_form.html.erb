@@ -13,6 +13,11 @@
       </span>
     </div>
 
+    <p class="text-xs text-amber-100/90 bg-amber-950/60 border border-amber-500/40 rounded-lg px-3 py-2 mb-3 leading-relaxed">
+      🍚 <strong class="text-amber-300">7日間ご飯チャレンジ：</strong>
+      パン派のそなたもまずは平日の米を試してみよ！大好きなパンは2日間ある「チートデイ」のご褒美に思い切り楽しんでよいぞ。
+    </p>
+
     <div data-cheat-day-target="mealSection"
          class="space-y-2 transition-opacity duration-200">
       <% TatoooDiet::Rules::CHECK_ITEMS.each_with_index do |item, index| %>
@@ -27,14 +32,23 @@
     </div>
   </div>
 
-  <!-- おまけ：運動（任意・加点要素／回復点数は非表示） -->
-  <div class="rounded-xl p-3.5 bg-emerald-950/50 border border-emerald-400/50">
-    <h3 class="text-xs font-bold text-emerald-300 mb-2">【おまけ・任意】やらなくても減点なし</h3>
+  <!-- おまけ：運動・手作り弁当（任意・加点要素／回復点数は非表示） -->
+  <div class="rounded-xl p-3.5 bg-emerald-950/50 border border-emerald-400/50 space-y-2.5">
+    <h3 class="text-xs font-bold text-emerald-300">【おまけ・任意】やらなくても減点なし（怒りゲージ回復チャンス！）</h3>
+
     <label class="flex items-center gap-3 cursor-pointer">
       <%= f.check_box :exercised,
                       class: "w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" %>
       <span class="text-sm font-bold text-emerald-100 select-none">
-        今日は運動した！ <span class="text-xs font-normal text-emerald-200/90">（怒りゲージを減らせるチャンスじゃ！）</span>
+        🏃 今日は運動した！ <span class="text-xs font-normal text-emerald-200/90">（怒りゲージを減らせるぞい！）</span>
+      </span>
+    </label>
+
+    <label class="flex items-center gap-3 cursor-pointer">
+      <%= f.check_box :bonus_bento,
+                      class: "w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" %>
+      <span class="text-sm font-bold text-emerald-100 select-none">
+        🍱 昼ごはんを手作り弁当にした！ <span class="text-xs font-normal text-emerald-200/90">（自炊の努力を称え、怒りゲージを軽減じゃ！）</span>
       </span>
     </label>
   </div>
@@ -49,7 +63,7 @@
                         class: "w-5 h-5 rounded accent-amber-500 cursor-pointer shrink-0" %>
         <span class="text-sm text-amber-100 select-none">
           <strong>本日はチートデイにする</strong>
-          <span class="text-xs text-amber-200/80 block sm:inline">（残り<%= challenge.remaining_cheat_days %>回・今日の食事ペナルティを免除）</span>
+          <span class="text-xs text-amber-200/80 block sm:inline">（残り<%= challenge.remaining_cheat_days %>回・今日の食事ペナルティ免除＆パン解禁OK！）</span>
         </span>
       </label>
     <% else %>
