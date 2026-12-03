@@ -70,7 +70,7 @@ module TatoooDiet
       },
       {
         key: :kept_rice_portion,
-        label: "ご飯の量を通常時より10%（10〜20グラム）減らす",
+        label: "毎食ご飯の量を通常時より10%（10〜20グラム）減らす",
         tier: :hard,
         penalty: TIER_PENALTIES[:hard],
         warawacchi_scold: "ついつい盛りすぎたか、減らしすぎたか？80〜120gの黄金比を体に覚え込ませるのじゃ！",
