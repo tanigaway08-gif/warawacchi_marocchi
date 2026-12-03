@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">　
+<html lang="ja">
   <head>
     <%# OGP / X (Twitter) Card %>
     <meta property="og:site_name" content="わらわっち ＆ まろっち 7日間習慣化修行">
@@ -28,23 +28,26 @@
         data-controller="modal">
     <!-- ヘッダー -->
     <header class="bg-slate-950/90 border-b-2 border-amber-500/60 sticky top-0 z-30 backdrop-blur">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-        <%= link_to root_path, class: "flex items-center gap-2 hover:opacity-90 transition" do %>
-          <span class="text-amber-300 font-bold tracking-wider text-base sm:text-lg">
-            わらわっち ＆ まろっち <span class="text-amber-100/90 text-sm sm:text-base">7日間習慣化修行</span>
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <%= link_to root_path, class: "flex flex-col sm:flex-row sm:items-baseline sm:gap-2 leading-tight min-w-0 hover:opacity-90 transition" do %>
+          <span class="text-amber-300 font-bold tracking-wide text-[13px] sm:text-lg whitespace-nowrap">
+            わらわっち ＆ まろっち
+          </span>
+          <span class="text-amber-100/90 font-semibold tracking-wider text-[11px] sm:text-base whitespace-nowrap mt-0.5 sm:mt-0">
+            7日間習慣化修行
           </span>
         <% end %>
 
-        <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+        <nav class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button type="button"
                   data-action="click->modal#open"
-                  class="text-amber-200 hover:text-amber-100 underline underline-offset-4 cursor-pointer">
+                  class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-amber-400/50 text-amber-200 hover:bg-amber-400/15 hover:text-amber-100 text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer transition">
             あそびかた
           </button>
           <% if defined?(@challenge) && @challenge&.persisted? %>
             <%= link_to "新しく始める",
                         root_path(new: 1),
-                        class: "text-amber-200/80 hover:text-amber-100 transition" %>
+                        class: "px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/60 text-amber-100 hover:bg-amber-500/35 text-[11px] sm:text-sm font-bold whitespace-nowrap transition" %>
           <% end %>
         </nav>
       </div>
@@ -72,7 +75,7 @@
     <!-- フッター（免責表記） -->
     <footer class="mt-8 bg-slate-950/90 border-t border-amber-500/40 py-5 px-4 text-center text-xs text-amber-100/70">
       <p class="max-w-3xl mx-auto leading-relaxed">
-        ※本アプリは管理栄養士が考案した「Tatooo式ダイエット」をベースに、健康的な生活習慣のサポートを目的としたアプリです。医療行為や治療を目的としたものではありません。持病のある方や体調に不安がある方は、医師・管理栄養士等の専門家にご相談のうえご活用ください。
+        ※本アプリは管理栄養士Tatoooが考案した「Tatooo式ダイエット」をベースに、健康的な生活習慣のサポートを目的としたアプリです。医療行為や治療を目的としたものではありません。持病のある方や体調に不安がある方は、医師・管理栄養士等の専門家にご相談のうえご活用ください。
       </p>
       <p class="mt-1 text-amber-100/60">
         ※会員登録・メールアドレス等の個人情報は一切収集・保存しておりません。

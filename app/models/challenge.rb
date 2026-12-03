@@ -1,8 +1,31 @@
+require "digest"
+
 class Challenge < ApplicationRecord
   has_many :daily_logs, -> { order(:day_number) }, dependent: :destroy
 
   enum :partner, { warawacchi: 0, marocchi: 1 }
   enum :status,  { active: 0, cleared: 1, failed_anger: 2, failed_missed: 3 }
+
+  # クリア特典スマホ壁紙（共通2種 + パートナー別4種 = 計6種からランダム抽選）
+  COMMON_WALLPAPERS = [
+    { key: "okina", file: "okina_wallpaper.jpg",           title: "師匠・翁トイプードル 特製見守り壁紙" },
+    { key: "all",   file: "warawacchi_marocchi_okina.jpg", title: "わらわっち＆まろっち＆翁 全員集合壁紙" }
+  ].freeze
+
+  PARTNER_WALLPAPERS = {
+    "warawacchi" => [
+      { key: "warawacchi_1", file: "warawacchi_wallpaper.jpg",    title: "わらわっち 特製見守り壁紙（壱）" },
+      { key: "warawacchi_2", file: "warawacchi_wallpapers_2.jpg", title: "わらわっち 特製見守り壁紙（弐）" },
+      { key: "warawacchi_3", file: "warawacchi_wallpaper_3.jpg",  title: "わらわっち 特製見守り壁紙（参）" },
+      { key: "warawacchi_4", file: "warawacchi_wallpaper_4.jpg",  title: "わらわっち 特製見守り壁紙（肆）" }
+    ],
+    "marocchi" => [
+      { key: "marocchi_1", file: "marocchi_wallpaper.jpg",   title: "まろっち 特製見守り壁紙（壱）" },
+      { key: "marocchi_2", file: "marocchi_wallpaper_2.jpg", title: "まろっち 特製見守り壁紙（弐）" },
+      { key: "marocchi_3", file: "marocchi_wallpaper_3.jpg", title: "まろっち 特製見守り壁紙（参）" },
+      { key: "marocchi_4", file: "marocchi_wallpaper_4.jpg", title: "まろっち 特製見守り壁紙（肆）" }
+    ]
+  }.freeze
 
   before_validation :assign_defaults, on: :create
 
@@ -85,13 +108,40 @@ class Challenge < ApplicationRecord
     "pixel/#{partner}_#{partner_mood(latest_log: latest_log)}.png"
   end
 
-  # クリア特典スマホ壁紙のファイル名とアセットパス
+  # この挑戦の抽選候補（パートナー4種 + 翁1種 + 全員1種 = 6種）
+  def wallpaper_candidates
+    (PARTNER_WALLPAPERS[partner.to_s] || []) + COMMON_WALLPAPERS
+  end
+
+  # 挑戦ごとにランダムで1枚を決定（tokenベースなのでリロード・DL時も同じ1枚に固定）
+  def selected_wallpaper
+    candidates = wallpaper_candidates
+    return COMMON_WALLPAPERS.first if candidates.empty?
+
+    seed_source = token.presence || "#{id}-#{created_at&.to_i}"
+    seed = Digest::SHA256.hexdigest("tatooo-wallpaper-#{seed_source}").to_i(16)
+    candidates[seed % candidates.size]
+  end
+
+  # クリア特典スマホ壁紙のファイル名・アセットパス・表示タイトル
   def wallpaper_filename
-    warawacchi? ? "warawacchi_wallpaper.jpg" : "marocchi_wallpaper.jpg"
+    selected_wallpaper[:file]
   end
 
   def wallpaper_asset_path
     "wallpapers/#{wallpaper_filename}"
+  end
+
+  def wallpaper_title
+    selected_wallpaper[:title]
+  end
+
+  def wallpaper_full_path
+    Rails.root.join("app/assets/images", wallpaper_asset_path)
+  end
+
+  def wallpaper_download_filename
+    "tatooo_#{selected_wallpaper[:key]}.jpg"
   end
 
   def partner_meta

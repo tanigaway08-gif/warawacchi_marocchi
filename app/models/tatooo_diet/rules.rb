@@ -43,11 +43,11 @@ module TatoooDiet
       },
       {
         key: :ate_two_veggies_each_meal,
-        label: "朝昼晩それぞれで2品の野菜を食べる",
+        label: "毎食1品1以上の野菜の副菜を食べる",
         tier: :hard,
         penalty: TIER_PENALTIES[:hard],
-        warawacchi_scold: "野菜2品は難関じゃが、具だくさん味噌汁やミニトマトを頼れば攻略できるぞ！",
-        marocchi_scold: "3食すべてで野菜2品はなかなか手強いでおじゃるな。カット野菜や小鉢も上手に使うでおじゃる。",
+        warawacchi_scold: "野菜1品以上は難関じゃが、具だくさん味噌汁やミニトマトを頼れば攻略できるぞ！",
+        marocchi_scold: "3食すべてで野菜の副菜1品以上はなかなか手強いでおじゃるな。カット野菜や小鉢も上手に使うでおじゃる。",
         okina_advice: "具だくさん味噌汁・もずく・ミニトマト・カット野菜も立派な1品じゃ。完璧を目指さず足し算で工夫せよ。"
       },
       {
@@ -61,7 +61,7 @@ module TatoooDiet
       },
       {
         key: :measured_rice,
-        label: "朝昼晩それぞれでご飯の量を測る",
+        label: "毎食ご飯の量を量る",
         tier: :normal,
         penalty: TIER_PENALTIES[:normal],
         warawacchi_scold: "秤に乗せずに目分量で済ませたな？己の感覚ほど当てにならぬものはないぞ！",
@@ -70,7 +70,7 @@ module TatoooDiet
       },
       {
         key: :kept_rice_portion,
-        label: "ご飯の量を80〜120グラムにする",
+        label: "ご飯の量を通常時より10%（10〜20グラム）減らす",
         tier: :hard,
         penalty: TIER_PENALTIES[:hard],
         warawacchi_scold: "ついつい盛りすぎたか、減らしすぎたか？80〜120gの黄金比を体に覚え込ませるのじゃ！",
@@ -79,11 +79,11 @@ module TatoooDiet
       },
       {
         key: :avoided_sweet_drinks,
-        label: "市販の清涼飲料水を飲まない",
+        label: "甘い飲み物を飲まない",
         tier: :easy,
         penalty: TIER_PENALTIES[:easy],
         warawacchi_scold: "甘い飲み物に手を出したな！？液体で糖を流し込むなど言語道断じゃ！",
-        marocchi_scold: "甘い清涼飲料水を飲んでしまわれたか…水やお茶の奥ゆかしさを思い出すでおじゃる。",
+        marocchi_scold: "甘い飲み物を飲んでしまわれたか…水やお茶の奥ゆかしさを思い出すでおじゃる。",
         okina_advice: "液体の糖分は噛まずに一瞬で吸収され、血糖値を急上昇させる曲者じゃ。水・お茶・無糖炭酸を相棒にせよ。"
       },
       {
@@ -97,7 +97,7 @@ module TatoooDiet
       },
       {
         key: :kept_snacks_under_100kcal,
-        label: "お菓子は100kcalまでにする",
+        label: "お菓子は1日100kcalまでにする",
         tier: :normal,
         penalty: TIER_PENALTIES[:normal],
         warawacchi_scold: "おい、その間食…100kcal超えておったじゃろう！食べる前に裏面の成分表示を見るのじゃ！",
@@ -106,7 +106,7 @@ module TatoooDiet
       },
       {
         key: :ate_protein_each_meal,
-        label: "毎食「手のひら1枚分」のたんぱく質を食べる",
+        label: "毎食「手のひら1枚分」のたんぱく質（肉・魚・大豆製品）を食べる",
         tier: :normal,
         penalty: TIER_PENALTIES[:normal],
         warawacchi_scold: "野菜と米ばかりでたんぱく質が足らぬぞ！筋肉が落ちたら元も子もないのじゃ！",

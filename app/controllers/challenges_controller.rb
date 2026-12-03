@@ -30,7 +30,7 @@ class ChallengesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を用意する」を達成しました！" }
+      format.html { redirect_to challenge_path(@challenge), notice: "「料理用の秤を用意して通常時のご飯の量を知る」を達成しました！" }
     end
   end
 
@@ -81,7 +81,7 @@ class ChallengesController < ApplicationController
     end
 
     send_file file_path,
-              filename: filename,
+              filename: @challenge.wallpaper_download_filename,
               type: "image/jpeg",
               disposition: "attachment"
   end
