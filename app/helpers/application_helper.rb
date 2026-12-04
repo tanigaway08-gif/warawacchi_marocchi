@@ -15,6 +15,11 @@ module ApplicationHelper
   end
 
   def ogp_image_url
-    image_url("ogp.jpg")
+    case params[:cleared]
+    when "warawacchi", "marocchi"
+      image_url("ogp_clear.jpg")
+    else
+      image_url("ogp.jpg")
+    end
   end
 end
