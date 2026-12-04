@@ -23,7 +23,8 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen text-amber-50 flex flex-col bg-slate-950 bg-cover bg-center bg-fixed"
+  <body ontouchstart=""
+        class="min-h-screen text-amber-50 flex flex-col bg-slate-950 bg-cover bg-center bg-fixed"
         style="background-image: linear-gradient(rgba(14, 10, 24, 0.72), rgba(14, 10, 24, 0.80)), url('<%= asset_path("pixel/bg_heian_room.png") %>');"
         data-controller="modal"
         data-action="keydown@window->modal#closeWithKeyboard">
@@ -116,11 +117,11 @@
           <button type="button" data-action="click->modal#close" class="text-amber-200 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
         </div>
         <ul class="space-y-3 text-sm leading-relaxed text-amber-50/90 list-disc pl-5">
-          <li><strong>ログイン不要：</strong>始めるとあなた専用のURLが発行されます。ブックマークしておくと安心です。</li>
-          <li><strong>毎日の食事報告：</strong>翁トイプードルが説く10の食事ルールを実践し、毎日「活動を報告する」を押しましょう。</li>
+          <li><strong>ログイン不要：</strong>始めるとあなた専用のURLが発行されます。ブックマークやカレンダーのリマインド登録をしておくと安心です。</li>
+          <li><strong>毎日の食事報告：</strong>翁トイプードルが説く10の食事ルールを実践し、毎日「本日の活動を翁とパートナーに報告する！」を押しましょう。</li>
           <li><strong>隠し減点方式：</strong>未達成の項目があると裏側でパートナーの「怒りゲージ」が上がります（基本の掟ほど怒りやすいので要注意！）。</li>
-          <li><strong>運動とチートデイ：</strong>運動は任意で、実践すると怒りゲージを下げられます。チートデイは7日間で2回まで食事の減点を免除できます。</li>
-          <li><strong>帰宅条件：</strong>怒りゲージが100に達するか、<strong>1日でも報告を忘れるとパートナーは置き手紙を残して帰ってしまいます</strong>。7日間完走を目指しましょう！</li>
+          <li><strong>怒り回復とチートデイ：</strong>初回の準備タスクや、任意の「運動」「手作り弁当」を実践すると怒りゲージを下げられます。チートデイは7日間で2回まで食事の減点を免除できます。</li>
+          <li><strong>帰宅条件と完走ご褒美：</strong>怒りゲージが100に達するか、<strong>1日でも報告を忘れるとパートナーは置き手紙を残して帰ってしまいます</strong>。7日間完走して特製スマホ壁紙を目指しましょう！</li>
         </ul>
         <div class="mt-5 text-center">
           <button type="button" data-action="click->modal#close" class="heian-gold-btn px-6 py-2 rounded-lg font-bold text-amber-100 cursor-pointer">

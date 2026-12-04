@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_031847) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_031131) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -58,6 +58,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_031847) do
     t.datetime "updated_at", null: false
     t.boolean "bonus_bento", default: false, null: false
     t.boolean "ate_protein_each_meal", default: false, null: false
+    t.boolean "brushed_teeth_after_meals", default: false, null: false
     t.index ["challenge_id", "day_number"], name: "index_daily_logs_on_challenge_id_and_day_number", unique: true
     t.index ["challenge_id", "logged_on"], name: "index_daily_logs_on_challenge_id_and_logged_on", unique: true
     t.index ["challenge_id"], name: "index_daily_logs_on_challenge_id"

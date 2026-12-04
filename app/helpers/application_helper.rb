@@ -15,17 +15,6 @@ module ApplicationHelper
   end
 
   def ogp_image_url
-    asset_name =
-      case params[:cleared]
-      when "warawacchi"
-        "pixel/warawacchi_clear.png"
-      when "marocchi"
-        "pixel/marocchi_clear.png"
-      else
-        # 専用のトップ用OGP画像（1200x630px）を置いたら "ogp.png" に変更可能
-        "pixel/warawacchi_clear.png"
-      end
-
-    image_url(asset_name)
+    image_url("ogp.jpg")
   end
 end

@@ -1,6 +1,9 @@
 <%= form_with model: [challenge, daily_log],
               url: challenge_daily_logs_path(challenge),
-              data: { controller: "cheat-day" },
+              data: {
+                controller: "cheat-day scroll-top",
+                action: "turbo:submit-end->scroll-top#scrollAfterSubmit"
+              },
               class: "space-y-5" do |f| %>
 
   <!-- 食事の掟（全10項目／点数・難易度は一切表示しない） -->
@@ -86,7 +89,7 @@
   <div class="pt-2">
     <%= f.submit "本日の活動を翁とパートナーに報告する！",
                  data: { turbo_submits_with: "報告を判定中..." },
-                 class: "heian-gold-btn w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-amber-100 tracking-wide transition cursor-pointer" %>
+                 class: "heian-gold-btn w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-amber-100 tracking-wide cursor-pointer transition-all duration-100 ease-out shadow-[0_5px_0_#3b0712,0_8px_16px_rgba(0,0,0,0.45)] hover:brightness-110 active:translate-y-1 active:scale-[0.98] active:shadow-[0_1px_0_#3b0712,0_2px_4px_rgba(0,0,0,0.4)]" %>
     <p class="mt-2 text-center text-xs text-amber-200/70">
       ※1日の報告は1回のみです。送信するとパートナーが判定します。
     </p>

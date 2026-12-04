@@ -7,19 +7,19 @@ module TatoooDiet
     # 半信半疑スタート & 準備タスク・ボーナス回復値
     INITIAL_ANGER = 10
     PREP_RECOVERY = 5
-    EXERCISE_RECOVERY = 6
-    BENTO_RECOVERY = 5
+    EXERCISE_RECOVERY = 8
+    BENTO_RECOVERY = 6
 
     # 難易度別の1回未達成ペナルティ（隠し減点）
     TIER_PENALTIES = {
-      easy: 8,
-      normal: 6,
-      hard: 4
+      easy: 6,
+      normal: 4,
+      hard: 3
     }.freeze
 
-    # 初級項目の累積ペナルティ（チートデイ除く累計3回目の未達成で追加+16）
+    # 初級項目の累積ペナルティ（チートデイ除く累計3回目の未達成で追加+12）
     EASY_REPEAT_THRESHOLD = 3
-    EASY_REPEAT_EXTRA_PENALTY = 16
+    EASY_REPEAT_EXTRA_PENALTY = 12
 
     # 10個の掟（db/schema.rb の daily_logs カラム名と完全一致）
     CHECK_ITEMS = [
@@ -42,13 +42,13 @@ module TatoooDiet
         okina_advice: "朝食を抜くと次の食事で血糖値が急上昇し、脂肪を溜め込みやすくなるのじゃ。軽くても毎日食べるのが吉じゃぞ。"
       },
       {
-        key: :ate_two_veggies_each_meal,
-        label: "毎食1品以上の野菜の副菜を食べる",
-        tier: :hard,
-        penalty: TIER_PENALTIES[:hard],
-        warawacchi_scold: "野菜1品以上は難関じゃが、具だくさん味噌汁やミニトマトを頼れば攻略できるぞ！",
-        marocchi_scold: "3食すべてで野菜の副菜1品以上はなかなか手強いでおじゃるな。カット野菜や小鉢も上手に使うでおじゃる。",
-        okina_advice: "具だくさん味噌汁・もずく・ミニトマト・カット野菜も立派な1品じゃ。完璧を目指さず足し算で工夫せよ。"
+        key: :ate_fermented_food,
+        label: "朝に発酵食品を食べる（ヨーグルト・納豆・味噌汁など）",
+        tier: :normal,
+        penalty: TIER_PENALTIES[:normal],
+        warawacchi_scold: "朝の発酵食品を忘れるとは抜かったな！納豆でもヨーグルトでも冷蔵庫に常備しておけ！",
+        marocchi_scold: "朝に発酵食品がなかったでおじゃるか。味噌汁一杯でも立派な腸活になるでおじゃるよ。",
+        okina_advice: "腸内環境が整うと代謝も便通も味方につくのじゃ。納豆・無糖ヨーグルト・味噌汁を朝の定番に据えるのじゃよ。"
       },
       {
         key: :ate_veggies_first,
@@ -60,13 +60,22 @@ module TatoooDiet
         okina_advice: "最初に食物繊維を胃へ入れるだけで、血糖値の急上昇を抑えて脂肪をつきにくくしてくれるのじゃ。"
       },
       {
-        key: :measured_rice,
-        label: "毎食ご飯の量を量る",
+        key: :ate_two_veggies_each_meal,
+        label: "毎食1品以上の野菜の副菜を食べる",
+        tier: :hard,
+        penalty: TIER_PENALTIES[:hard],
+        warawacchi_scold: "野菜1品以上は難関じゃが、具だくさん味噌汁やミニトマトを頼れば攻略できるぞ！",
+        marocchi_scold: "3食すべてで野菜の副菜1品以上はなかなか手強いでおじゃるな。カット野菜や小鉢も上手に使うでおじゃる。",
+        okina_advice: "具だくさん味噌汁・もずく・ミニトマト・カット野菜も立派な1品じゃ。完璧を目指さず足し算で工夫せよ。"
+      },
+      {
+        key: :ate_protein_each_meal,
+        label: "毎食「手のひら1枚分」のたんぱく質（肉・魚・大豆製品）を食べる",
         tier: :normal,
         penalty: TIER_PENALTIES[:normal],
-        warawacchi_scold: "秤に乗せずに目分量で済ませたな？己の感覚ほど当てにならぬものはないぞ！",
-        marocchi_scold: "まあ…秤も使わず目分量でおじゃるか？目分量は大抵大盛りになってしまうでおじゃるよ。",
-        okina_advice: "計量を続けると「100gの見た目」が目に焼き付き、一生モノの感覚が身につくのじゃ。まずは秤に乗せる癖をつけよ。"
+        warawacchi_scold: "野菜と米ばかりでたんぱく質が足らぬぞ！筋肉が落ちたら元も子もないのじゃ！",
+        marocchi_scold: "たんぱく質が少し寂しかったでおじゃるな。卵や納豆、焼き魚を添えると見栄えも整うでおじゃる。",
+        okina_advice: "ご飯を適量に絞る時こそ、肉・魚・卵・大豆製品でたんぱく質を補い、筋肉と基礎代謝を守ることが肝要じゃ。"
       },
       {
         key: :kept_rice_portion,
@@ -78,6 +87,15 @@ module TatoooDiet
         okina_advice: "多すぎても少なすぎても続かぬのじゃ。80〜120gを小ぶりな茶碗に盛り、よく噛んで味わうと満腹中枢が働きやすいぞい。"
       },
       {
+        key: :brushed_teeth_after_meals,
+        label: "毎食後15分以内に歯を磨く",
+        tier: :normal,
+        penalty: TIER_PENALTIES[:normal],
+        warawacchi_scold: "食後にダラダラしておったな？15分以内に歯を磨けば、余計な間食の誘惑を断ち切れるのじゃ！",
+        marocchi_scold: "食後の歯磨きを後回しにされたでおじゃるか？お口をすっきりさせれば、余計な甘味に手が伸びぬでおじゃるよ。",
+        okina_advice: "食後15分以内に口をすっきりさせることで『食事終了』の合図となり、ダラダラ食べを防げるのじゃ。なお、柑橘類や酢の物・炭酸など酸性の飲食をした時は、歯を守るため磨く前に水でしっかり口をゆすぐのが肝要ぞよ！"
+      },
+      {
         key: :avoided_sweet_drinks,
         label: "甘い飲み物を飲まない",
         tier: :easy,
@@ -87,15 +105,6 @@ module TatoooDiet
         okina_advice: "液体の糖分は噛まずに一瞬で吸収され、血糖値を急上昇させる曲者じゃ。水・お茶・無糖炭酸を相棒にせよ。"
       },
       {
-        key: :ate_fermented_food,
-        label: "朝に発酵食品を食べる（ヨーグルト・納豆・味噌汁など）",
-        tier: :normal,
-        penalty: TIER_PENALTIES[:normal],
-        warawacchi_scold: "朝の発酵食品を忘れるとは抜かったな！納豆でもヨーグルトでも冷蔵庫に常備しておけ！",
-        marocchi_scold: "朝に発酵食品がなかったでおじゃるか。味噌汁一杯でも立派な腸活になるでおじゃるよ。",
-        okina_advice: "腸内環境が整うと代謝も便通も味方につくのじゃ。納豆・無糖ヨーグルト・味噌汁を朝の定番に据えるのじゃよ。"
-      },
-      {
         key: :kept_snacks_under_100kcal,
         label: "お菓子は1日100kcalまでにする",
         tier: :normal,
@@ -103,15 +112,6 @@ module TatoooDiet
         warawacchi_scold: "おい、その間食…100kcal超えておったじゃろう！食べる前に裏面の成分表示を見るのじゃ！",
         marocchi_scold: "お菓子をつい食べすぎてしまわれたか…小分けのお菓子を雅に嗜むのがコツでおじゃるよ。",
         okina_advice: "袋を開ける前に成分表示を見る癖をつけるのじゃ。最初から100kcal以下の個包装を用意しておくと意思に頼らず守れるぞよ。"
-      },
-      {
-        key: :ate_protein_each_meal,
-        label: "毎食「手のひら1枚分」のたんぱく質（肉・魚・大豆製品）を食べる",
-        tier: :normal,
-        penalty: TIER_PENALTIES[:normal],
-        warawacchi_scold: "野菜と米ばかりでたんぱく質が足らぬぞ！筋肉が落ちたら元も子もないのじゃ！",
-        marocchi_scold: "たんぱく質が少し寂しかったでおじゃるな。卵や納豆、焼き魚を添えると見栄えも整うでおじゃる。",
-        okina_advice: "ご飯を適量に絞る時こそ、肉・魚・卵・大豆製品でたんぱく質を補い、筋肉と基礎代謝を守ることが肝要じゃ。"
       }
     ].freeze
 
@@ -158,7 +158,7 @@ module TatoooDiet
       end
     end
 
-    # 毎日の食事ペナルティ計算（チートデイは0、初級3回目で追加+16）
+    # 毎日の食事ペナルティ計算（チートデイは0、初級3回目で追加+12）
     def self.calculate_penalty(daily_log, previous_logs: [])
       return 0 if daily_log.is_cheat_day?
 
@@ -167,7 +167,7 @@ module TatoooDiet
       total + extra
     end
 
-    # ボーナス項目による怒り回復計算（運動 -6 / 手作り弁当 -5）
+    # ボーナス項目による怒り回復計算（運動 -8 / 手作り弁当 -6）
     def self.calculate_recovery(daily_log)
       recovery = 0
       recovery += EXERCISE_RECOVERY if daily_log.exercised?
