@@ -7,6 +7,7 @@ class ChallengesController < ApplicationController
 
     if @challenge.save
       store_challenge_cookie(@challenge.token)
+      flash[:show_okite_modal] = true
       redirect_to challenge_path(@challenge), notice: "#{@challenge.partner_meta[:name]}との7日間の修行が始まりました！"
     else
       redirect_to root_path(new: 1), alert: "修行の開始に失敗しました。もう一度お試しください。"

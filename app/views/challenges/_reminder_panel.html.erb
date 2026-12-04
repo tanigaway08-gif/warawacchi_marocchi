@@ -61,13 +61,11 @@
 
     <!-- 2種類のカレンダー登録ボタン -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <a href="<%= exporter.google_calendar_url %>"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-calendar-reminder-target="googleLink"
-         class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-blue-300/60 shadow transition text-center">
+      <button type="button"
+              data-action="click->calendar-reminder#openGoogleModal"
+              class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-blue-300/60 shadow transition text-center cursor-pointer">
         <span>📆 Googleカレンダーに登録</span>
-      </a>
+      </button>
 
       <a href="<%= calendar_challenge_path(challenge, format: :ics, hour: TatoooDiet::CalendarExporter::DEFAULT_HOUR) %>"
          data-calendar-reminder-target="icsLink"
@@ -81,9 +79,63 @@
       <p>
         ※予定のメモ欄に「あなた専用の報告URL」が自動で入るため、通知からそのまま専用画面を開けます（ブックマーク代わりにも便利です）。
       </p>
-      <p class="text-amber-200/80">
-        ※スマホのGoogleカレンダーアプリで開いた場合は、アプリ側の仕様により1日分のみ登録されることがあります。保存前に繰り返しを「毎日」に変更するか、下の「iPhone・標準カレンダーに登録（.ics）」をご利用ください。
-      </p>
     </div>
   </div>
+
+  <!-- Googleカレンダー登録前の確認モーダル -->
+  <dialog data-calendar-reminder-target="googleModal"
+          data-action="click->calendar-reminder#backdropCloseGoogleModal"
+          class="m-auto w-[calc(100%-1.5rem)] max-w-md bg-transparent p-0 border-0 backdrop:bg-black/80">
+    <div class="heian-panel rounded-xl w-full text-amber-50 overflow-hidden">
+      <!-- ヘッダー -->
+      <div class="flex items-center justify-between gap-2 border-b border-amber-500/40 px-4 py-2.5 bg-slate-950/95">
+        <h3 class="text-sm sm:text-base font-bold text-amber-300">
+          ⚠️ Googleカレンダー登録のご注意
+        </h3>
+        <button type="button"
+                data-action="click->calendar-reminder#closeGoogleModal"
+                class="text-amber-200 hover:text-white text-xl leading-none cursor-pointer px-1 shrink-0">&times;</button>
+      </div>
+
+      <!-- 本文 -->
+      <div class="p-4 space-y-3 text-xs sm:text-sm leading-relaxed">
+        <div class="rounded-lg bg-amber-950/50 border border-amber-400/50 p-3 text-amber-50/95 space-y-2">
+          <p>
+            スマホの<strong class="text-amber-300">Googleカレンダーアプリ</strong>で開いた場合は、アプリ側の仕様により<strong class="text-amber-200">1日分のみ登録</strong>されることがあります。
+          </p>
+          <p>
+            保存前に繰り返し設定を<strong class="text-amber-300">「毎日」</strong>に変更するか、下の「iPhone・標準カレンダーに登録（.ics）」をご利用ください。
+          </p>
+        </div>
+
+        <!-- モーダル内アクション -->
+        <div class="space-y-2 pt-1">
+          <a href="<%= exporter.google_calendar_url %>"
+             target="_blank"
+             rel="noopener noreferrer"
+             data-calendar-reminder-target="googleLink"
+             data-action="click->calendar-reminder#closeGoogleModal"
+             class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs sm:text-sm border border-blue-300/60 shadow transition text-center">
+            <span>📆 確認してGoogleカレンダーを開く</span>
+          </a>
+
+          <a href="<%= calendar_challenge_path(challenge, format: :ics, hour: TatoooDiet::CalendarExporter::DEFAULT_HOUR) %>"
+             data-calendar-reminder-target="modalIcsLink"
+             data-turbo="false"
+             data-action="click->calendar-reminder#closeGoogleModal"
+             class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm border border-amber-200/80 shadow transition text-center">
+            <span>🍎 iPhone・標準カレンダーに登録（.ics）</span>
+          </a>
+        </div>
+
+        <div class="text-center pt-1">
+          <button type="button"
+                  data-action="click->calendar-reminder#closeGoogleModal"
+                  class="text-xs text-amber-200/80 hover:text-amber-100 underline underline-offset-4 cursor-pointer">
+            キャンセル
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </details>

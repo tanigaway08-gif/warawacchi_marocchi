@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["hourSelect", "googleLink", "icsLink"]
+  static targets = ["hourSelect", "googleLink", "icsLink", "googleModal", "modalIcsLink"]
   static values = {
     startDate: String,
     repeatCount: Number,
@@ -36,11 +36,36 @@ export default class extends Controller {
     })
 
     // calendar.google.com だとスマホアプリへ強制遷移して recur が無視されやすいため www.google.com を使用
-    this.googleLinkTarget.href = `https://www.google.com/calendar/render?${params.toString()}`
+    const googleUrl = `https://www.google.com/calendar/render?${params.toString()}`
+    this.googleLinkTarget.href = googleUrl
 
     // .ics ダウンロード用URLを再生成
     const separator = this.icsBaseUrlValue.includes("?") ? "&" : "?"
-    this.icsLinkTarget.href = `${this.icsBaseUrlValue}${separator}hour=${hour}`
+    const icsUrl = `${this.icsBaseUrlValue}${separator}hour=${hour}`
+    this.icsLinkTarget.href = icsUrl
+
+    if (this.hasModalIcsLinkTarget) {
+      this.modalIcsLinkTarget.href = icsUrl
+    }
+  }
+
+  openGoogleModal() {
+    this.updateLinks()
+    if (this.hasGoogleModalTarget && !this.googleModalTarget.open) {
+      this.googleModalTarget.showModal()
+    }
+  }
+
+  closeGoogleModal() {
+    if (this.hasGoogleModalTarget && this.googleModalTarget.open) {
+      this.googleModalTarget.close()
+    }
+  }
+
+  backdropCloseGoogleModal(event) {
+    if (event.target === this.googleModalTarget) {
+      this.closeGoogleModal()
+    }
   }
 
   normalizeDate(raw) {

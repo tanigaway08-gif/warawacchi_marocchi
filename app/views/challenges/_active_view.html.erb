@@ -7,6 +7,25 @@
   okina_column = challenge.today_okina_column
   partner_column_comment = challenge.warawacchi? ? okina_column[:warawacchi_speech] : okina_column[:marocchi_speech]
   okina_image = logged_today ? today_log.okina_image_path : "pixel/okina_poodle_normal.png"
+
+  # 怒りスコアに応じたステージ背景と満月の色（最大値に合わせて 70 / 40 は調整してください）
+  anger = challenge.anger_score.to_i
+  stage_bg =
+    if anger >= 70
+      "radial-gradient(circle at 50% 38%, rgba(239,68,68,0.42) 0%, rgba(127,29,29,0.55) 45%, rgba(15,23,42,0.92) 100%)"
+    elsif anger >= 40
+      "radial-gradient(circle at 50% 38%, rgba(245,158,11,0.38) 0%, rgba(120,53,15,0.48) 45%, rgba(15,23,42,0.90) 100%)"
+    else
+      "radial-gradient(circle at 50% 38%, rgba(251,191,36,0.30) 0%, rgba(49,46,129,0.45) 48%, rgba(15,23,42,0.92) 100%)"
+    end
+  moon_color =
+    if anger >= 70
+      "rgba(254,202,202,0.35)"
+    elsif anger >= 40
+      "rgba(253,230,138,0.32)"
+    else
+      "rgba(254,243,199,0.28)"
+    end
 %>
 
 <!-- 専用URLブックマーク案内バー -->
@@ -16,17 +35,24 @@
     <span class="font-bold text-amber-300">★ ブックマーク推奨：</span>
     ログイン不要のため、この専用URLからいつでも続きを再開できます（同じブラウザなら自動復帰します）。
   </div>
-  <div class="flex items-center gap-2 shrink-0">
+  <div class="flex flex-wrap items-center gap-2 shrink-0">
     <input type="text"
            readonly
            value="<%= challenge_url(challenge) %>"
            data-clipboard-target="source"
-           class="bg-slate-900/90 border border-amber-500/40 rounded px-2.5 py-1.5 text-xs text-amber-100 w-48 sm:w-64 truncate">
+           class="bg-slate-900/90 border border-amber-500/40 rounded px-2.5 py-1.5 text-xs text-amber-100 w-44 sm:w-56 truncate">
     <button type="button"
             data-clipboard-target="button"
             data-action="click->clipboard#copy"
             class="px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer shrink-0">
       URLコピー
+    </button>
+    <button type="button"
+            <%= 'data-controller="auto-click"'.html_safe if flash[:show_okite_modal] %>
+            data-action="click->modal#open"
+            data-modal-id-param="okite"
+            class="px-3 py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 border border-emerald-400/60 text-emerald-100 font-bold text-xs transition cursor-pointer shrink-0">
+      📜 掟の巻物
     </button>
   </div>
 </div>
@@ -85,11 +111,36 @@
         </div>
       </div>
 
-      <!-- パートナー立ち絵 -->
-      <div class="relative rounded-xl bg-gradient-to-b from-amber-300/15 via-amber-500/10 to-slate-950/60 border border-amber-400/40 p-3 flex justify-center items-end min-h-[240px]">
+      <!-- パートナー立ち絵（平安ステージ演出） -->
+      <div class="relative rounded-xl border border-amber-400/40 p-3 flex justify-center items-end overflow-hidden"
+           style="min-height: 250px; padding-bottom: 16px; background: <%= stage_bg %>;">
+        <!-- 上部の御簾（みす）風の縁飾り -->
+        <div class="pointer-events-none absolute inset-x-0 top-0"
+             style="height: 20px; opacity: 0.6; background: repeating-linear-gradient(to bottom, rgba(217,119,6,0.45) 0px, rgba(217,119,6,0.45) 2px, rgba(30,27,75,0.5) 2px, rgba(30,27,75,0.5) 4px); border-bottom: 2px solid rgba(251,191,36,0.45);"></div>
+
+        <!-- 背後の満月（後光） -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 150px; height: 150px; top: 26px; left: 50%; transform: translateX(-50%); filter: blur(1px); background: radial-gradient(circle, <%= moon_color %> 0%, rgba(251,191,36,0.06) 65%, transparent 72%); box-shadow: 0 0 36px <%= moon_color %>;"></div>
+
+        <!-- 四隅の和風コーナー装飾（金箔ライン） -->
+        <div class="pointer-events-none absolute"
+             style="top: 28px; left: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(252,211,77,0.5); border-left: 2px solid rgba(252,211,77,0.5);"></div>
+        <div class="pointer-events-none absolute"
+             style="top: 28px; right: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(252,211,77,0.5); border-right: 2px solid rgba(252,211,77,0.5);"></div>
+
+        <!-- 床面（縁側・畳のステージ） -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0"
+             style="height: 56px; background: linear-gradient(to bottom, rgba(120,53,15,0.55) 0%, rgba(28,25,23,0.92) 100%); border-top: 1px solid rgba(251,191,36,0.35);"></div>
+
+        <!-- キャラ足元の接地影 -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 130px; height: 22px; bottom: 14px; left: 50%; transform: translateX(-50%); filter: blur(2px); background: radial-gradient(ellipse, rgba(0,0,0,0.68) 0%, transparent 72%);"></div>
+
+        <!-- パートナー立ち絵 -->
         <%= image_tag challenge.partner_image_path(latest_log: today_log),
                       alt: meta[:name],
-                      class: "pixel-art w-56 h-56 sm:w-64 sm:h-64 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] transition-all duration-500" %>
+                      class: "relative pixel-art w-56 h-56 sm:w-64 sm:h-64 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)] transition-all duration-500",
+                      style: "z-index: 10;" %>
       </div>
 
       <!-- 怒り（累計減点）ゲージ：事後アニメーション対応 -->
@@ -162,3 +213,5 @@
     </div>
   </div>
 </div>
+
+<%= render "challenges/okite_scroll_modal" %>

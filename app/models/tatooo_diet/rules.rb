@@ -52,11 +52,11 @@ module TatoooDiet
       },
       {
         key: :ate_veggies_first,
-        label: "野菜から食べ始める",
+        label: "野菜、きのこ、海藻から食べ始める",
         tier: :easy,
         penalty: TIER_PENALTIES[:easy],
-        warawacchi_scold: "いきなり米や揚げ物に箸を伸ばしたな？最初の一口は野菜と決まっておるぞ！",
-        marocchi_scold: "おや、野菜より先にご飯を召し上がったでおじゃるか？順番ひとつで体は変わるでおじゃるよ。",
+        warawacchi_scold: "いきなり米や揚げ物に箸を伸ばしたな？最初の一口は野菜類と決まっておるぞ！",
+        marocchi_scold: "おや、野菜類より先にご飯を召し上がったでおじゃるか？順番ひとつで体は変わるでおじゃるよ。",
         okina_advice: "最初に食物繊維を胃へ入れるだけで、血糖値の急上昇を抑えて脂肪をつきにくくしてくれるのじゃ。"
       },
       {

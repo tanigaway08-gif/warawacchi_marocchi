@@ -22,10 +22,35 @@
         <h2 class="text-2xl font-extrabold text-pink-200 tracking-wider">わらわっち</h2>
       </div>
 
-      <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-xl bg-gradient-to-b from-pink-200/20 via-amber-100/10 to-slate-900/50 border-2 border-pink-300/60 flex items-center justify-center p-2 mb-4">
+      <!-- わらわっち立ち絵（紅梅・桜月夜ステージ） -->
+      <div class="relative w-full rounded-xl border-2 border-pink-300/60 p-3 mb-4 flex justify-center items-end overflow-hidden"
+           style="min-height: 256px; padding-bottom: 16px; background: radial-gradient(circle at 50% 38%, rgba(244,114,182,0.36) 0%, rgba(136,19,55,0.48) 48%, rgba(15,23,42,0.92) 100%);">
+        <!-- 御簾（みす）風の縁飾り -->
+        <div class="pointer-events-none absolute inset-x-0 top-0"
+             style="height: 20px; opacity: 0.65; background: repeating-linear-gradient(to bottom, rgba(244,114,182,0.45) 0px, rgba(244,114,182,0.45) 2px, rgba(76,5,25,0.55) 2px, rgba(76,5,25,0.55) 4px); border-bottom: 2px solid rgba(251,191,36,0.5);"></div>
+
+        <!-- 背後の満月（桜色の後光） -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 156px; height: 156px; top: 26px; left: 50%; transform: translateX(-50%); filter: blur(1px); background: radial-gradient(circle, rgba(253,230,238,0.36) 0%, rgba(244,114,182,0.10) 62%, transparent 72%); box-shadow: 0 0 38px rgba(251,207,232,0.32);"></div>
+
+        <!-- 和風コーナー装飾 -->
+        <div class="pointer-events-none absolute"
+             style="top: 28px; left: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(249,168,212,0.6); border-left: 2px solid rgba(249,168,212,0.6);"></div>
+        <div class="pointer-events-none absolute"
+             style="top: 28px; right: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(249,168,212,0.6); border-right: 2px solid rgba(249,168,212,0.6);"></div>
+
+        <!-- 床面（縁側・紅漆のステージ） -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0"
+             style="height: 56px; background: linear-gradient(to bottom, rgba(131,24,67,0.52) 0%, rgba(28,25,23,0.92) 100%); border-top: 1px solid rgba(249,168,212,0.4);"></div>
+
+        <!-- キャラ足元の接地影 -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 132px; height: 22px; bottom: 14px; left: 50%; transform: translateX(-50%); filter: blur(2px); background: radial-gradient(ellipse, rgba(0,0,0,0.68) 0%, transparent 72%);"></div>
+
         <%= image_tag "pixel/warawacchi_normal.png",
                       alt: "わらわっち",
-                      class: "pixel-art w-full h-full object-contain drop-shadow-lg" %>
+                      class: "relative pixel-art w-52 h-52 sm:w-60 sm:h-60 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]",
+                      style: "z-index: 10;" %>
       </div>
 
       <div class="speech-bubble rounded-xl px-4 py-3 text-sm font-bold text-center w-full mb-5">
@@ -45,10 +70,35 @@
         <h2 class="text-2xl font-extrabold text-purple-200 tracking-wider">まろっち</h2>
       </div>
 
-      <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-xl bg-gradient-to-b from-purple-200/20 via-indigo-100/10 to-slate-900/50 border-2 border-purple-300/60 flex items-center justify-center p-2 mb-4">
+      <!-- まろっち立ち絵（藤・紫月夜ステージ） -->
+      <div class="relative w-full rounded-xl border-2 border-purple-300/60 p-3 mb-4 flex justify-center items-end overflow-hidden"
+           style="min-height: 256px; padding-bottom: 16px; background: radial-gradient(circle at 50% 38%, rgba(167,139,250,0.36) 0%, rgba(49,46,129,0.52) 48%, rgba(15,23,42,0.92) 100%);">
+        <!-- 御簾（みす）風の縁飾り -->
+        <div class="pointer-events-none absolute inset-x-0 top-0"
+             style="height: 20px; opacity: 0.65; background: repeating-linear-gradient(to bottom, rgba(192,132,252,0.45) 0px, rgba(192,132,252,0.45) 2px, rgba(30,27,75,0.55) 2px, rgba(30,27,75,0.55) 4px); border-bottom: 2px solid rgba(251,191,36,0.5);"></div>
+
+        <!-- 背後の満月（月白・藤色の後光） -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 156px; height: 156px; top: 26px; left: 50%; transform: translateX(-50%); filter: blur(1px); background: radial-gradient(circle, rgba(243,232,255,0.36) 0%, rgba(167,139,250,0.10) 62%, transparent 72%); box-shadow: 0 0 38px rgba(216,180,254,0.32);"></div>
+
+        <!-- 和風コーナー装飾 -->
+        <div class="pointer-events-none absolute"
+             style="top: 28px; left: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(216,180,254,0.6); border-left: 2px solid rgba(216,180,254,0.6);"></div>
+        <div class="pointer-events-none absolute"
+             style="top: 28px; right: 10px; width: 14px; height: 14px; border-top: 2px solid rgba(216,180,254,0.6); border-right: 2px solid rgba(216,180,254,0.6);"></div>
+
+        <!-- 床面（縁側・黒紫漆のステージ） -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0"
+             style="height: 56px; background: linear-gradient(to bottom, rgba(59,7,100,0.55) 0%, rgba(28,25,23,0.92) 100%); border-top: 1px solid rgba(216,180,254,0.4);"></div>
+
+        <!-- キャラ足元の接地影 -->
+        <div class="pointer-events-none absolute rounded-full"
+             style="width: 132px; height: 22px; bottom: 14px; left: 50%; transform: translateX(-50%); filter: blur(2px); background: radial-gradient(ellipse, rgba(0,0,0,0.68) 0%, transparent 72%);"></div>
+
         <%= image_tag "pixel/marocchi_normal.png",
                       alt: "まろっち",
-                      class: "pixel-art w-full h-full object-contain drop-shadow-lg" %>
+                      class: "relative pixel-art w-52 h-52 sm:w-60 sm:h-60 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.65)]",
+                      style: "z-index: 10;" %>
       </div>
 
       <div class="speech-bubble rounded-xl px-4 py-3 text-sm font-bold text-center w-full mb-5">
@@ -64,7 +114,8 @@
 
   <!-- 翁トイプードルの紹介ミニバナー -->
   <div class="max-w-4xl mx-auto mt-8 heian-panel rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
-    <div class="shrink-0">
+    <div class="shrink-0 relative rounded-full p-2 border border-amber-400/50"
+         style="background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(15,23,42,0.85) 75%);">
       <%= image_tag "pixel/okina_poodle_normal.png",
                     alt: "翁トイプードル",
                     class: "pixel-art w-20 h-20 object-contain drop-shadow" %>

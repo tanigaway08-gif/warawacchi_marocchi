@@ -1,0 +1,91 @@
+<%
+  okite_copy_text = <<~TEXT.strip
+    🏯 わらわっち ＆ まろっち 7日間習慣化修行
+    【Tatooo式ダイエット 掟の巻物】
+
+    ▼ 初回準備
+    ・料理用の秤（キッチンスケール）を用意して普段のご飯量を知る
+    ・体重計を毎朝目に入る場所に置く
+
+    ▼ 毎日の食事の掟（全10項目）
+    #{TatoooDiet::Rules::CHECK_ITEMS.each_with_index.map { |item, i| "#{i + 1}. #{item[:label]}" }.join("\n")}
+
+    ▼ おまけ（任意・怒り回復ボーナス）
+    ・今日は運動した！
+    ・昼ごはんを手作り弁当にした！
+
+    ▼ チートデイ
+    ・7日間で2回まで食事ペナルティ免除
+  TEXT
+%>
+
+<!-- 翁の「掟の巻物」モーダル -->
+<div data-modal-target="dialog"
+     data-modal-id="okite"
+     data-action="click->modal#backdropClose"
+     class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
+  <div class="heian-panel rounded-xl max-w-md w-full text-amber-50 relative max-h-[85vh] flex flex-col overflow-hidden">
+    <!-- 固定ヘッダー -->
+    <div class="flex items-center justify-between gap-2 border-b border-amber-500/40 px-3.5 py-2 bg-slate-950/95 shrink-0">
+      <h2 class="text-sm sm:text-base font-bold text-amber-300">
+        📜 翁より授かりし「掟の巻物」
+      </h2>
+      <button type="button"
+              data-action="click->modal#close"
+              class="text-amber-200 hover:text-white text-xl leading-none cursor-pointer px-1 shrink-0">&times;</button>
+    </div>
+
+    <!-- スクロール本文 -->
+    <div class="overflow-y-auto p-3 space-y-2.5 text-xs sm:text-sm leading-relaxed">
+      <!-- 翁トイプードルの授与演出 -->
+      <div class="flex items-center gap-2.5 rounded-lg bg-amber-950/45 border border-amber-400/45 px-3 py-2">
+        <%= image_tag "pixel/okina_poodle_normal.png",
+                      alt: "翁トイプードル",
+                      class: "pixel-art w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 drop-shadow" %>
+        <p class="text-xs text-amber-50/95 leading-snug">
+          <strong class="text-amber-300">翁トイプードル：</strong>
+          「ほっほっほ！<strong class="text-amber-200">『秘伝・掟の巻物』</strong>を授けようぞ。保存していつでも見返すのじゃ！」
+        </p>
+      </div>
+
+      <!-- 巻物画像プレビュー -->
+      <div class="rounded-lg bg-slate-900/80 border border-amber-500/40 p-2 text-center">
+        <%= image_tag "okite_scroll.png",
+                      alt: "Tatooo式ダイエット 掟の巻物",
+                      class: "w-auto max-w-full max-h-[36vh] sm:max-h-[40vh] object-contain mx-auto rounded-md shadow-lg" %>
+        <p class="mt-1 text-[11px] text-amber-200/75">
+          ※iPhoneの方は、画像を長押しして「“写真”に保存」でも保存できます。
+        </p>
+      </div>
+
+      <!-- 保存・コピーボタン -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-controller="clipboard">
+        <a href="<%= asset_path("okite_scroll.png") %>"
+           download="tatooo_okite_scroll.png"
+           class="heian-gold-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg font-bold text-amber-100 text-center text-xs sm:text-sm cursor-pointer transition hover:brightness-110 active:translate-y-0.5">
+          📥 巻物画像を保存する
+        </a>
+
+        <textarea readonly
+                  data-clipboard-target="source"
+                  class="sr-only"
+                  aria-hidden="true"><%= okite_copy_text %></textarea>
+        <button type="button"
+                data-clipboard-target="button"
+                data-action="click->clipboard#copy"
+                class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/60 text-amber-100 font-bold text-xs sm:text-sm cursor-pointer transition active:translate-y-0.5">
+          📋 テキストでコピー
+        </button>
+      </div>
+
+      <!-- 閉じるボタン -->
+      <div class="text-center pt-0.5">
+        <button type="button"
+                data-action="click->modal#close"
+                class="text-xs text-amber-200/80 hover:text-amber-100 underline underline-offset-4 cursor-pointer">
+          ありがたく受け取って修行を始める
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
