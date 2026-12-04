@@ -24,7 +24,7 @@
      data-modal-id="okite"
      data-action="click->modal#backdropClose"
      class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3">
-  <div class="heian-panel rounded-xl max-w-md w-full text-amber-50 relative max-h-[85vh] flex flex-col overflow-hidden">
+  <div class="heian-panel rounded-xl max-w-md w-full text-amber-50 relative z-10 max-h-[85vh] flex flex-col overflow-hidden">
     <!-- 固定ヘッダー -->
     <div class="flex items-center justify-between gap-2 border-b border-amber-500/40 px-3.5 py-2 bg-slate-950/95 shrink-0">
       <h2 class="text-sm sm:text-base font-bold text-amber-300">
@@ -49,12 +49,19 @@
       </div>
 
       <!-- 巻物画像プレビュー -->
-      <div class="rounded-lg bg-slate-900/80 border border-amber-500/40 p-2 text-center">
+      <div class="relative z-20 rounded-lg bg-slate-900/80 border border-amber-500/40 p-2 text-center">
         <%= image_tag "okite_scroll.png",
                       alt: "Tatooo式ダイエット 掟の巻物",
-                      class: "w-auto max-w-full max-h-[36vh] sm:max-h-[40vh] object-contain mx-auto rounded-md shadow-lg" %>
-        <p class="mt-1 text-[11px] text-amber-200/75">
-          ※iPhoneの方は、画像を長押しして「“写真”に保存」でも保存できます。
+                      class: "relative z-20 w-auto max-w-full max-h-[36vh] sm:max-h-[40vh] object-contain mx-auto rounded-md shadow-lg",
+                      style: "pointer-events: auto; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;" %>
+        <p class="mt-1.5 text-[11px] text-amber-200/80 leading-snug">
+          ※iPhoneの方は画像を長押しして「“写真”に保存」できます。<br>
+          出ない場合は
+          <a href="<%= asset_path("okite_scroll.png") %>"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="underline text-amber-300 font-bold hover:text-amber-100">画像だけを開く</a>
+          から長押ししてください。
         </p>
       </div>
 
