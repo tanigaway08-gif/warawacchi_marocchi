@@ -23,6 +23,11 @@ module TatoooDiet
       remaining.clamp(1, TatoooDiet::Rules::TOTAL_DAYS)
     end
 
+    # ビュー側の data-calendar-reminder-title-value からも共通利用できるよう公開
+    def event_title
+      "【#{partner_name}】7日間習慣化修行 本日の報告"
+    end
+
     # Googleカレンダー一括登録用URL
     def google_calendar_url
       jst = ActiveSupport::TimeZone["Asia/Tokyo"]
@@ -54,7 +59,7 @@ module TatoooDiet
       lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//WarawacchiMarocchi//TatoooDiet//JA",
+        "PRODID:-//WarawacchiMarocchi//Diet7Days//JA",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VTIMEZONE",
@@ -67,7 +72,7 @@ module TatoooDiet
         "END:STANDARD",
         "END:VTIMEZONE",
         "BEGIN:VEVENT",
-        "UID:tatooo-diet-#{@challenge.token}-#{@hour}@warawacchi-marocchi",
+        "UID:diet-7days-#{@challenge.token}-#{@hour}@warawacchi-marocchi",
         "DTSTAMP:#{now_utc}",
         "DTSTART;TZID=Asia/Tokyo:#{start_dt}",
         "DTEND;TZID=Asia/Tokyo:#{end_dt}",
@@ -92,10 +97,6 @@ module TatoooDiet
 
     def partner_name
       @challenge.partner_meta[:name]
-    end
-
-    def event_title
-      "【#{partner_name}】Tatooo式ダイエット 本日の報告"
     end
 
     def event_description

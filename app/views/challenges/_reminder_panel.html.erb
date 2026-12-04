@@ -5,7 +5,7 @@
     hour: TatoooDiet::CalendarExporter::DEFAULT_HOUR
   )
   meta = challenge.partner_meta
-  event_title = "【#{meta[:name]}】Tatooo式ダイエット 本日の報告"
+  event_title = exporter.event_title
   partner_speech =
     if challenge.warawacchi?
       "1日でも報告を忘れるとわらわは都へ帰ってしまうぞ！今のうちに本日の活動を報告せよ！"

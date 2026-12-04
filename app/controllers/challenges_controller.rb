@@ -61,7 +61,7 @@ class ChallengesController < ApplicationController
     )
 
     send_data exporter.to_ics,
-              filename: "tatooo_diet_7days.ics",
+              filename: "diet_7days.ics",
               type: "text/calendar; charset=utf-8",
               disposition: "attachment"
   end

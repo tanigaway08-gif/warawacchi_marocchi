@@ -141,7 +141,7 @@ class Challenge < ApplicationRecord
   end
 
   def wallpaper_download_filename
-    "tatooo_#{selected_wallpaper[:key]}.jpg"
+    "#{selected_wallpaper[:key]}_wallpaper.jpg"
   end
 
   def partner_meta
