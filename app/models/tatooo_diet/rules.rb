@@ -174,5 +174,21 @@ module TatoooDiet
       recovery += BENTO_RECOVERY if daily_log.bonus_bento?
       recovery
     end
+
+    # 初回準備の未完了数に応じた怒りゲージの下限値
+    # 0個完了 => 10 / 1個完了 => 5 / 2個完了 => 0
+    def self.anger_floor(uncompleted_prep_count:)
+      (uncompleted_prep_count.to_i * PREP_RECOVERY).clamp(0, INITIAL_ANGER)
+    end
+
+    # 日次報告（ペナルティ＋ボーナス回復）反映後の怒りスコアを計算
+    def self.next_anger_score(current_anger:, penalty:, recovery:, uncompleted_prep_count:)
+      floor = anger_floor(uncompleted_prep_count: uncompleted_prep_count)
+      raw_score = current_anger.to_i + penalty.to_i - recovery.to_i
+
+      # すでに下限を下回っているケースでも、回復によって数値が増えないようガード
+      effective_floor = [floor, current_anger.to_i].min
+      raw_score.clamp(effective_floor, MAX_ANGER)
+    end
   end
 end

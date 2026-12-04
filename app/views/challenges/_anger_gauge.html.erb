@@ -1,5 +1,6 @@
 <% target_challenge = local_assigns[:challenge] || @challenge %>
 <% doubting_mode = target_challenge.present? && !target_challenge.all_prep_completed? %>
+<% anger_floor = doubting_mode ? target_challenge.anger_floor : 0 %>
 
 <div id="anger_gauge_panel">
   <div class="mt-4 bg-slate-950/85 border border-amber-500/50 rounded-xl p-3.5"
@@ -12,7 +13,7 @@
         <span class="text-xs sm:text-sm font-bold text-amber-300 whitespace-nowrap">【怒りゲージ】</span>
         <% if doubting_mode %>
           <span class="inline-block px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold leading-none whitespace-nowrap">
-            半信半疑モード
+            半信半疑モード（下限<%= anger_floor %>）
           </span>
         <% end %>
       </div>
@@ -32,7 +33,7 @@
 
     <% if doubting_mode %>
       <p class="mt-1.5 text-[11px] text-rose-200/90 leading-snug">
-        ※半信半疑モードのため10からスタート中！下の初回準備タスク達成で機嫌が落ち着くぞ。
+        🔒 半信半疑モード中！初回準備タスク（残り<%= target_challenge.uncompleted_prep_count %>個）を完了するまで、運動・弁当ボーナスでも怒りゲージは <strong class="text-amber-200"><%= anger_floor %></strong> より下には下がらぬぞ。
       </p>
     <% end %>
 

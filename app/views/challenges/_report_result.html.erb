@@ -2,6 +2,10 @@
   meta = challenge.partner_meta
   missed_items = today_log.prioritized_missed_items(limit: 2)
   scold_key = challenge.warawacchi? ? :warawacchi_scold : :marocchi_scold
+
+  has_bonus = today_log.exercised? || today_log.bonus_bento?
+  raw_after = today_log.anger_score_before.to_i + today_log.penalty_points.to_i - today_log.recovery_points.to_i
+  locked_by_prep = !challenge.all_prep_completed? && has_bonus && raw_after < challenge.anger_floor
 %>
 
 <div class="space-y-5">
@@ -22,13 +26,27 @@
 
     <% if today_log.exercised? %>
       <p class="text-xs text-emerald-300 font-bold mt-1">
-        ✨ 運動の報告により、パートナーの機嫌が少し良くなったようじゃ！
+        <% if locked_by_prep %>
+          ✨ 運動の報告、見事じゃ！パートナーもその努力には感心しておるぞ。
+        <% else %>
+          ✨ 運動の報告により、パートナーの機嫌が少し良くなったようじゃ！
+        <% end %>
       </p>
     <% end %>
 
     <% if today_log.bonus_bento? %>
       <p class="text-xs text-emerald-300 font-bold mt-1">
-        🍱 手作り弁当の精進により、パートナーが感心して機嫌が良くなったぞい！
+        <% if locked_by_prep %>
+          🍱 手作り弁当の精進、あっぱれじゃ！パートナーも感心しておるぞい。
+        <% else %>
+          🍱 手作り弁当の精進により、パートナーが感心して機嫌が良くなったぞい！
+        <% end %>
+      </p>
+    <% end %>
+
+    <% if locked_by_prep %>
+      <p class="mt-2 rounded-lg bg-rose-950/60 border border-rose-400/40 px-3 py-2 text-xs text-rose-200 leading-relaxed">
+        🔒 ただし初回準備タスク（残り<strong><%= challenge.uncompleted_prep_count %></strong>個）が未完了のため、怒りゲージは半信半疑ライン（<strong><%= challenge.anger_floor %></strong>）で止まっておるぞ！準備タスクを完了させると 0 まで下がるぞい。
       </p>
     <% end %>
   </div>

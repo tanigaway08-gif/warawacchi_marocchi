@@ -87,6 +87,19 @@ class Challenge < ApplicationRecord
     has_scale? && has_weight_scale_ready?
   end
 
+  # 未完了の初回準備タスク数（0〜2）
+  def uncompleted_prep_count
+    count = 0
+    count += 1 unless has_scale?
+    count += 1 unless has_weight_scale_ready?
+    count
+  end
+
+  # 運動・弁当ボーナスで回復できる怒りゲージの下限値（未完了2個=>10 / 1個=>5 / 0個=>0）
+  def anger_floor
+    TatoooDiet::Rules.anger_floor(uncompleted_prep_count: uncompleted_prep_count)
+  end
+
   def anger_level
     return :angry   if anger_score >= 65
     return :warning if anger_score >= 30
@@ -229,7 +242,12 @@ class Challenge < ApplicationRecord
     penalty  = TatoooDiet::Rules.calculate_penalty(daily_log, previous_logs: previous_logs)
     recovery = TatoooDiet::Rules.calculate_recovery(daily_log)
     before   = anger_score
-    after    = (before + penalty - recovery).clamp(0, TatoooDiet::Rules::MAX_ANGER)
+    after    = TatoooDiet::Rules.next_anger_score(
+      current_anger: before,
+      penalty: penalty,
+      recovery: recovery,
+      uncompleted_prep_count: uncompleted_prep_count
+    )
 
     daily_log.penalty_points     = penalty
     daily_log.recovery_points    = recovery
